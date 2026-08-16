@@ -1,0 +1,1194 @@
+{
+    "fr": {
+        "accueil": {
+            "hero-title": "Solutions IT structurées et sécurisées ------------------y",
+            "hero-sub": "Infogérance & support, Infrastructure & sécurité, PGI et ERP, Téléphonie IP : un accompagnement complet de A à Z.",
+            "video-title": "Pourquoi <span>ACS</span> ?",
+            "video-url": ""
+        },
+        "apropos": {
+            "hero-title": "Votre partenaire IT <br>depuis 2001",
+            "hero-sub": "Plus de 20 ans d'expertise IT au service des entreprises tunisiennes",
+            "mission-title": "Votre succès, notre mission",
+            "history-title": "Notre Historique",
+            "history-sub": "De la vision à la réalité, retour sur deux décennies d'engagement",
+            "cycle-title": "Cycle de traitement du besoin",
+            "mission1": {
+                "title": "Votre métier",
+                "sub": "Développer votre croissance",
+                "bullets": [
+                    "Concentrer votre énergie et votre temps sur votre cœur d'activité",
+                    "Innover et développer votre entreprise",
+                    "Fidéliser vos clients"
+                ]
+            },
+            "mission2": {
+                "title": "Notre mission",
+                "sub": "Faire de l'IT votre support le plus fiable",
+                "bullets": [
+                    "Garantir la disponibilité, la sécurité et la continuité absolue de votre système d'information",
+                    "Être votre partenaire de confiance",
+                    "Vous accompagner dans votre transformation numérique"
+                ]
+            },
+            "approach": {
+                "title": "Un unique vis-à-vis pour vos besoins IT",
+                "desc": "Notre approche et nos efforts convergent vers le concept qui permet au client d'avoir un <span class=\"highlight\">unique vis-à-vis</span> pour satisfaire tous ses besoins informatique, bureautique et de communication et ce, en termes de conseil, d'acquisition et de suivi.",
+                "desc2": "Le but est de lui permettre de <span class=\"highlight\">concentrer son énergie et son temps</span> dans le développement de son propre métier."
+            },
+            "history": [
+                {
+                    "year": "2001",
+                    "title": "Les fondations",
+                    "sub": "Focus initial : Fournisseur de matériel informatique et bureautique.",
+                    "desc": "Création sous le nom <strong>Abdennadher Computer Services</strong>."
+                },
+                {
+                    "year": "2007",
+                    "title": "La transformation stratégique",
+                    "sub": "Transition complète vers le rôle d'intégrateur et fournisseur de solutions IT globales.",
+                    "desc": "Évolution vers <strong>Advanced Computer Solutions (ACS)</strong>."
+                },
+                {
+                    "year": "2009",
+                    "title": "Partenaire Ciel / Sage 50",
+                    "sub": "Premier partenariat stratégique dans le domaine de la gestion et de la comptabilité.",
+                    "desc": "Devenir <strong>partenaire officiel</strong> de Ciel (Sage 50)."
+                },
+                {
+                    "year": "2014",
+                    "title": "Partenaire Wavesoft",
+                    "sub": "Renforcement de l'offre ERP et gestion intégrée pour les entreprises.",
+                    "desc": "Devenir <strong>partenaire officiel</strong> de Wavesoft."
+                },
+                {
+                    "year": "2016",
+                    "title": "Adoption de la culture qualité ISO 9001",
+                    "sub": "Engagement vers l'excellence et la satisfaction client à travers des processus rigoureux.",
+                    "desc": "Adoption de la <strong>culture qualité</strong> selon la norme ISO 9001."
+                },
+                {
+                    "year": "2019",
+                    "title": "Certification ISO 27001",
+                    "sub": "Reconnaissance officielle de l'excellence en matière de sécurité de l'information.",
+                    "desc": "<strong>Certification de l'équipe</strong> selon la norme ISO 27001."
+                },
+                {
+                    "year": "2022",
+                    "title": "Partenaire officiel Oxacloud Sfax et Sud",
+                    "sub": "Expansion de l'offre cloud et hébergement pour les entreprises de la région.",
+                    "desc": "Devenir <strong>partenaire officiel</strong> Oxacloud pour la région de Sfax et le Sud."
+                },
+                {
+                    "year": "Aujourd'hui",
+                    "title": "L'approche globale",
+                    "sub": "",
+                    "desc": "Étude, Audit et Consulting\nGestion en mode projet\nDocumentation rigoureuse\nApproche processus et amélioration continue"
+                }
+            ],
+            "cycle": [
+                {
+                    "title": "Analyse des besoins du client",
+                    "desc": "Écouter et comprendre les besoins du client"
+                },
+                {
+                    "title": "Recherche de solutions candidates",
+                    "desc": "Identifier des solutions potentielles"
+                },
+                {
+                    "title": "Validation de la solution",
+                    "desc": "Choisir la meilleure solution"
+                },
+                {
+                    "title": "Mise en œuvre de la solution",
+                    "desc": "Déployer la solution"
+                },
+                {
+                    "title": "Évaluation et amélioration",
+                    "desc": "Recueillir des commentaires et améliorer"
+                }
+            ]
+        },
+        "services": {
+            "title": "Nos domaines d'expertise",
+            "sub": "Des prestations sur mesure pour moderniser votre infrastructure",
+            "items": [
+                {
+                    "id": "infra",
+                    "icon": "fa-server",
+                    "title": "Infrastructure & Virtualisation",
+                    "desc": "Passez d'un environnement physique à une plateforme virtuelle plus agile, performante et évolutive.",
+                    "link": "service finale.html#infra"
+                },
+                {
+                    "id": "securite",
+                    "icon": "fa-shield-alt",
+                    "title": "Sécurité Réseau & Rempart UTM",
+                    "desc": "Solution UTM (Unified Threat Management) assurant un contrôle complet des flux entrants et sortants.",
+                    "link": "service finale.html#securite"
+                },
+                {
+                    "id": "infogerance",
+                    "icon": "fa-headset",
+                    "title": "Infogérance & Support",
+                    "desc": "Des services d'infogérance adaptés à vos besoins, combinant support curatif et surveillance proactive pour garantir la continuité et la performance de votre infrastructure IT.",
+                    "link": "service finale.html#infogerance"
+                },
+                {
+                    "id": "erp",
+                    "icon": "fa-chart-pie",
+                    "title": "PGI - ERP",
+                    "desc": "Une solution de gestion intégrée WaveSoft permettant d'unifier l'ensemble des données de l'entreprise.",
+                    "link": "service finale.html#erp"
+                },
+                {
+                    "id": "telephonie",
+                    "icon": "fa-phone-alt",
+                    "title": "Téléphonie IP",
+                    "desc": "Une solution de téléphonie IP unifiée pour fusionner votre réseau informatique et téléphonique.",
+                    "link": "service finale.html#telephonie"
+                }
+            ]
+        },
+        "blog": {
+            "articles": [
+                {
+                    "id": 1,
+                    "category": "nouveaute",
+                    "image": "https://picsum.photos/id/1/800/500",
+                    "title": "Nouvelle version de notre solution ERP WaveSoft",
+                    "excerpt": "Découvrez les nouvelles fonctionnalités de WaveSoft pour optimiser votre gestion d'entreprise.",
+                    "content": "Nous sommes ravis d'annoncer le lancement de la nouvelle version de WaveSoft, notre solution ERP certifiée. Cette mise à jour apporte des améliorations significatives en matière de :\n\n• Gestion de la supply chain\n• Module RH enrichi avec gestion des compétences\n• Tableaux de bord avancés et analytics\n• Interface utilisateur modernisée et intuitive\n\nContactez-nous pour une démonstration personnalisée de ces nouvelles fonctionnalités."
+                },
+                {
+                    "id": 2,
+                    "category": "conseil",
+                    "image": "https://picsum.photos/id/26/800/500",
+                    "title": "5 bonnes pratiques pour sécuriser votre infrastructure IT",
+                    "excerpt": "Protégez vos données et vos systèmes avec ces 5 conseils essentiels en cybersécurité.",
+                    "content": "La cybersécurité est aujourd'hui un enjeu majeur pour toutes les entreprises. Voici 5 bonnes pratiques à adopter :\n\n1. Mettre à jour régulièrement vos systèmes et logiciels\n2. Utiliser des mots de passe forts et l'authentification à deux facteurs\n3. Former vos collaborateurs aux risques cyber\n4. Sauvegarder vos données critiques\n5. Faire un audit de sécurité annuel\n\nNotre équipe d'experts est à votre disposition pour vous accompagner dans la mise en place de ces bonnes pratiques."
+                },
+                {
+                    "id": 3,
+                    "category": "nouveaute",
+                    "image": "https://picsum.photos/id/96/800/500",
+                    "title": "ACSsfax célèbre ses 25 ans d'expertise IT",
+                    "excerpt": "Retour sur 25 années d'innovation et d'accompagnement des entreprises tunisiennes.",
+                    "content": "En 2026, ACSsfax fête ses 25 ans d'existence. Depuis 2001, nous accompagnons les entreprises dans leur transformation numérique avec passion et professionnalisme.\n\n• Plus de 1000 projets livrés\n• Une équipe de 15 experts dédiés\n• Des partenariats avec les leaders du marché\n\nNous remercions nos clients et partenaires pour leur confiance et leur fidélité. L'aventure continue !"
+                },
+                {
+                    "id": 4,
+                    "category": "conseil",
+                    "image": "https://picsum.photos/id/20/800/500",
+                    "title": "Les avantages du cloud hybride pour les PME",
+                    "excerpt": "Pourquoi adopter une stratégie cloud hybride ? Découvrez ses bénéfices pour votre entreprise.",
+                    "content": "Le cloud hybride combine les avantages du cloud public et privé. Pour les PME, cela offre :\n\n• Flexibilité et scalabilité\n• Sécurité renforcée pour les données sensibles\n• Optimisation des coûts\n• Continuité d'activité assurée\n\nNotre équipe vous aide à définir la stratégie cloud la plus adaptée à vos besoins spécifiques."
+                },
+                {
+                    "id": 5,
+                    "category": "nouveaute",
+                    "image": "https://picsum.photos/id/30/800/500",
+                    "title": "Nouveau partenariat avec Grandstream pour la téléphonie IP",
+                    "excerpt": "ACSsfax devient partenaire certifié Grandstream pour offrir des solutions de téléphonie IP.",
+                    "content": "Nous sommes fiers d'annoncer notre nouveau partenariat avec Grandstream, leader mondial des solutions de communication unifiée.\n\nCe partenariat nous permet d'offrir :\n\n• Des solutions VoIP haut de gamme\n• Des systèmes IPBX performants\n• Des communications unifiées\n• Un support technique certifié\n\nContactez-nous pour en savoir plus sur nos nouvelles offres téléphonie."
+                },
+                {
+                    "id": 6,
+                    "category": "conseil",
+                    "image": "https://picsum.photos/id/48/800/500",
+                    "title": "Comment choisir son prestataire d'infogérance ?",
+                    "excerpt": "Les critères essentiels pour sélectionner le bon partenaire pour votre infrastructure IT.",
+                    "content": "Choisir un prestataire d'infogérance est une décision stratégique pour votre entreprise. Voici les critères à considérer :\n\n• L'expérience et les références\n• La réactivité et les SLA proposés\n• L'étendue des compétences techniques\n• La capacité à évoluer avec vos besoins\n• Le rapport qualité-prix\n\nNotre équipe vous accompagne dans cette réflexion pour vous aider à faire le meilleur choix."
+                }
+            ],
+            "blog-hero-title": "Blog & Actualités",
+            "blog-hero-sub": "Découvrez nos derniers articles, nouveautés et conseils pour optimiser votre infrastructure IT",
+            "filter-all": "Tous",
+            "filter-news": "Nouveautés",
+            "filter-tips": "Conseils",
+            "title": "",
+            "sub": ""
+        },
+        "contact": {
+            "title": "Parlons de votre projet IT",
+            "sub": "Une question technique ? Un besoin d'infogérance ? Nous sommes à votre écoute.",
+            "address": "Route Teniour Km 3, Route Taoufik El Hakim, Béchir Tlili 3023",
+            "phone": "+216 50 541 414 / +216 74 214 551",
+            "email": "contact@acssfax.com",
+            "hours": "Lun-Ven : 09h00 - 18h00",
+            "hours-sat": "Samedi : 08h30 - 14h00"
+        },
+        "partners": {
+            "items": [
+                {
+                    "name": "Partenaire 1",
+                    "logo": "photo/WhatsApp Image 2026-06-19 at 14.51.44.jpeg"
+                },
+                {
+                    "name": "Partenaire 2",
+                    "logo": "photo/WhatsApp Image 2026-06-19 at 14.51.44 (3).jpeg"
+                },
+                {
+                    "name": "Partenaire 3",
+                    "logo": "photo/WhatsApp Image 2026-06-19 at 14.51.44 (2).jpeg"
+                },
+                {
+                    "name": "Partenaire 4",
+                    "logo": "photo/WhatsApp Image 2026-06-19 at 14.51.44 (1).jpeg"
+                }
+            ]
+        },
+        "footer": [],
+        "address": "Route Teniour Km 3, Route Taoufik El Hakim, Béchir Tlili 3023",
+        "nav-home": "Accueil",
+        "nav-about": "À propos",
+        "nav-services": "Services",
+        "nav-blog": "Blog & Actualités",
+        "nav-contact": "Contact",
+        "contact-title": "Focus on your business, <br><span>let IT for us!</span>",
+        "contact-sub": "Confiez votre infrastructure IT à nos experts et concentrez-vous sur votre cœur de métier.",
+        "form-firstname": "Prénom *",
+        "form-lastname": "Nom *",
+        "form-company": "Société *",
+        "form-email": "E-mail *",
+        "form-phone": "Téléphone *",
+        "form-message": "Votre message...",
+        "form-submit": "Envoyer",
+        "footer-about": "ACS Sfax est une société de services informatiques offrant un interlocuteur unique pour tous les besoins en informatique, bureautique et communication, incluant conseils, acquisitions et suivi.",
+        "footer-services": "Services",
+        "footer-service1": "Infrastructure & sécurité",
+        "footer-service2": "Infogérance & Support",
+        "footer-service3": "PGI / ERP",
+        "footer-service4": "Téléphonie IP",
+        "footer-contact": "Contact",
+        "footer-links": "Liens",
+        "footer-link-home": "Accueil",
+        "footer-link-about": "À propos",
+        "footer-link-services": "Services",
+        "footer-link-blog": "Blog & Actualités",
+        "footer-link-contact": "Contact",
+        "footer-links2": "Liens",
+        "footer-link-home2": "Accueil",
+        "footer-link-about2": "À propos",
+        "footer-link-services2": "Services",
+        "footer-link-blog2": "Blog & Actualités",
+        "footer-link-contact2": "Contact",
+        "services_details": {
+            "hero-title": "Des solutions IT qui<br>font la différence",
+            "hero-sub": "Infogérance, Cloud, Cybersécurité, ERP : nous prenons en charge l'intégralité de votre système d'information",
+            "s1-title": "Infrastructure & Virtualisation",
+            "s1-sub": "Transformez votre infrastructure informatique",
+            "s1-desc": "Passez d'un environnement physique à une plateforme virtuelle plus agile, performante et évolutive.",
+            "s1-f1": "Administration Microsoft (Windows Server, Active Directory)",
+            "s1-f2": "Optimisation des ressources grâce à la virtualisation (Hyperviseurs)",
+            "s1-f3": "Sécurité renforcée avec PRA et haute disponibilité simplifiée",
+            "s1-f4": "Réduction des coûts et infrastructure évolutive vers le Cloud privé",
+            "s1-btn": "Demander un audit",
+            "s2-title": "Sécurité Réseau & Rempart UTM",
+            "s2-sub": "Protection complète de votre périmètre réseau",
+            "s2-desc": "Solution UTM (Unified Threat Management) assurant un contrôle complet des flux entrants et sortants.",
+            "s2-f1": "Filtrage URL et contrôle des flux réseau",
+            "s2-f2": "Segmentation stricte et sécurisation des accès",
+            "s2-f3": "Gestion sécurisée du Wi-Fi et des ressources",
+            "s2-f4": "Optimisation de la bande passante et protection avancée",
+            "s2-btn": "Demander un audit",
+            "s3-title": "Infogérance : Des contrats personnalisés selon vos SLA",
+            "s3-sub": "Support curatif et surveillance proactive",
+            "s3-desc": "Des services d'infogérance adaptés à vos besoins pour assurer la continuité et la performance de votre infrastructure IT.",
+            "s3-f1": "<strong>Support utilisateurs (Help Desk)</strong> : réponse selon délais et urgences définis",
+            "s3-f2": "<strong>IT Infrastructure Management</strong> : gestion proactive des serveurs et réseaux",
+            "s3-f3": "<strong>Assets Management</strong> : gestion experte du parc de postes de travail",
+            "s3-f4": "<strong>Backups Management</strong> : sauvegarde interne et distante (règle 3-2-1)",
+            "s3-btn": "Demander un devis",
+            "s4-title": "PGI - ERP : Centralisez vos processus métiers",
+            "s4-sub": "Partenaire Certifié WaveSoft",
+            "s4-desc": "Une solution de gestion intégrée WaveSoft permettant d'unifier l'ensemble des données de l'entreprise.",
+            "s4-f1": "<strong>Partenaire Certifié WaveSoft</strong> (Éditeur Français depuis 2003)",
+            "s4-f2": "<strong>Ouverture & Intégration</strong> : Automate de Transfert sécurisé",
+            "s4-f3": "Modules métiers : Gestion Commerciale, CRM, Finance, Production, TPV",
+            "s4-f4": "Base de données centralisée pour unifier l'information",
+            "s4-btn": "Découvrir nos ERP",
+            "s5-title": "Téléphonie IP : Exploitez votre réseau pour la voix",
+            "s5-sub": "Intégrateur Partenaire Certifié Grandstream",
+            "s5-desc": "Une solution de téléphonie IP unifiée pour fusionner votre réseau informatique et téléphonique.",
+            "s5-f1": "<strong>Écosystème complet</strong> : IP PBX, téléphones IP HD, casques USB",
+            "s5-f2": "<strong>Mobilité & Télétravail</strong> : OpenVPN, smartphone comme extension",
+            "s5-f3": "<strong>Contrôle total</strong> : traçabilité, enregistrement, routage IVR",
+            "s5-f4": "Suppression des coûts de roaming",
+            "s5-btn": "Configurer ma téléphonie",
+            "faq-title": "Questions fréquentes",
+            "faq-q1": "Quels sont vos délais d'intervention en cas d'urgence ?",
+            "faq-a1": "Pour les clients en contrat d'infogérance avec support prioritaire, nous garantissons une intervention sous 2 heures pour les urgences critiques et sous 4 heures pour les incidents majeurs.",
+            "faq-q2": "Proposez-vous des contrats sans engagement ?",
+            "faq-a2": "Oui, nous proposons des formules sans engagement de durée, ainsi que des contrats annuels avec tarifs préférentiels. Nous nous adaptons à votre besoin.",
+            "faq-q3": "Peut-on combiner plusieurs services ?",
+            "faq-a3": "Absolument ! La plupart de nos clients combinent infogérance, cybersécurité et cloud. Nous créons des packages sur mesure avec un interlocuteur unique.",
+            "faq-q4": "Comment se déroule l'audit gratuit ?",
+            "faq-a4": "Un expert vous contacte sous 24h, audit sur site ou à distance de 2-3h, puis rapport détaillé sous 5 jours ouvrés sans aucun engagement."
+        },
+        "form-title": "Envoyez-nous un message",
+        "form-sub": "Réponse sous 24h ouvrées"
+    },
+    "en": {
+        "accueil": {
+            "hero-title": "Structured and secure IT solutions",
+            "hero-sub": "Managed services & support, Infrastructure & security, ERP & PGI, IP Telephony: a complete A to Z support.",
+            "video-title": "Why <span>ACS</span>?",
+            "stats-title": "Our Performance",
+            "stats1": "Years of expertise",
+            "stats2": "Response time (h)",
+            "stats3": "IT projects delivered",
+            "process-title": "A to Z Customer Support",
+            "process-plan-label": "PLAN",
+            "process-plan-1": "EXPECTED RESULTS",
+            "process-plan-2": "OBJECTIVES",
+            "process-plan-3": "RISKS",
+            "process-plan-4": "REQUIRED RESOURCES",
+            "process-do-label": "DO",
+            "process-do-1": "IMPLEMENTATION",
+            "process-do-2": "PROCESSES",
+            "process-do-3": "ACTIVITIES",
+            "process-do-4": "FUNCTIONS",
+            "process-check-label": "CHECK",
+            "process-check-1": "RESULTS / OBJECTIVES",
+            "process-check-2": "CONTROLLED RISKS",
+            "process-act-label": "ACT",
+            "process-act-1": "ANALYZE",
+            "process-act-2": "IMPROVE",
+            "partners-title": "Our Partners",
+            "why-title": "Why choose ACS sfax?",
+            "why1-title": "Over 20 years of IT expertise",
+            "why1-desc": "Since 2001, ACS supports companies in their digital transformation with solid experience in infrastructure, security and ERP.",
+            "why2-title": "Comprehensive Solutions",
+            "why2-desc": "ACS covers all IT needs: infrastructure, managed services, cybersecurity, ERP, IP telephony, Cloud solutions and hosting.",
+            "why3-title": "Tailor-made solutions",
+            "why3-desc": "Each project is studied according to the client's needs through an approach based on audit, consulting, project management and continuous improvement.",
+            "trust-title": "Trust Placed in ACS",
+            "trust-desc": "The excellence of our infrastructures and the rigor of our managed services are measured by the loyalty of our partners. From the metallurgical industry to retail, they entrust us with the continuity of their activity."
+        },
+        "apropos": {
+            "hero-title": "Your IT partner <br>since 2001",
+            "hero-sub": "Over 20 years of IT expertise serving Tunisian companies",
+            "history-title": "Our History",
+            "history-sub": "From vision to reality, a look back at two decades of commitment",
+            "t1-title": "The Foundations",
+            "t1-desc": "Creation under the name <strong>Abdennadher Computer Services</strong>.",
+            "t1-sub": "Initial focus: Computer hardware and office automation supplier.",
+            "t2-title": "Ciel / Sage 50 Partner",
+            "t2-desc": "Becoming an <strong>official partner</strong> of Ciel (Sage 50).",
+            "t2-sub": "First strategic partnership in the field of management and accounting.",
+            "t3-title": "Strategic Transformation",
+            "t3-desc": "Evolution towards <strong>Advanced Computer Solutions (ACS)</strong>.",
+            "t3-sub": "Complete transition to the role of integrator and global IT solutions provider.",
+            "t4-title": "Wavesoft Partner",
+            "t4-desc": "Becoming an <strong>official partner</strong> of Wavesoft.",
+            "t4-sub": "Strengthening the ERP and integrated management offering for businesses.",
+            "t5-title": "Adoption of ISO 9001 Quality Culture",
+            "t5-desc": "Adoption of <strong>quality culture</strong> according to ISO 9001 standard.",
+            "t5-sub": "Commitment to excellence and customer satisfaction through rigorous processes.",
+            "t6-title": "ISO 27001 Certification",
+            "t6-desc": "<strong>Team certification</strong> according to ISO 27001 standard.",
+            "t6-sub": "Official recognition of excellence in information security.",
+            "t7-title": "Official Oxacloud Partner Sfax and South",
+            "t7-desc": "Becoming an <strong>official Oxacloud partner</strong> for the Sfax and South region.",
+            "t7-sub": "Expanding cloud and hosting offering for companies in the region.",
+            "t8-year": "Today",
+            "t8-title": "The Global Approach",
+            "t8-desc1": "Study, Audit and Consulting",
+            "t8-desc2": "Project management",
+            "t8-desc3": "Rigorous documentation",
+            "t8-desc4": "Process approach and continuous improvement",
+            "mission1": {
+                "title": "Your Business",
+                "sub": "Grow your business",
+                "bullets": [
+                    "Focus your energy and time on your core business",
+                    "Innovate and develop your business",
+                    "Build customer loyalty"
+                ]
+            },
+            "mission2": {
+                "title": "Our Mission",
+                "sub": "Make IT your most reliable support",
+                "bullets": [
+                    "Guarantee the availability, security and absolute continuity of your information system",
+                    "Be your trusted partner",
+                    "Support you in your digital transformation"
+                ]
+            },
+            "mission-title": "Your success, our mission",
+            "mission1-title": "Your Business",
+            "mission1-sub": "Grow your business",
+            "mission1-1": "Focus your energy and time on your core business",
+            "mission1-2": "Innovate and develop your business",
+            "mission1-3": "Build customer loyalty",
+            "mission2-title": "Our Mission",
+            "mission2-sub": "Make IT your most reliable support",
+            "mission2-1": "Guarantee the availability, security and absolute continuity of your information system",
+            "mission2-2": "Be your trusted partner",
+            "mission2-3": "Support you in your digital transformation",
+            "approach": {
+                "title": "A single point of contact for your IT needs",
+                "desc": "Our approach and efforts converge towards the concept that allows the client to have a <span class=\"highlight\">single point of contact</span> to satisfy all their IT, office automation and communication needs, in terms of advice, acquisition and follow-up.",
+                "desc2": "The goal is to allow them to <span class=\"highlight\">focus their energy and time</span> on developing their own business."
+            },
+            "approach-title": "A single point of contact for your IT needs",
+            "approach-desc": "Our approach and efforts converge towards the concept that allows the client to have a <span class=\"highlight\">single point of contact</span> to satisfy all their IT, office automation and communication needs, in terms of advice, acquisition and follow-up.",
+            "approach-desc2": "The goal is to allow them to <span class=\"highlight\">focus their energy and time</span> on developing their own business.",
+            "cycle-title": "Needs Processing Cycle",
+            "cycle-step1-title": "Client needs analysis",
+            "cycle-step1-desc": "Listen and understand the client's needs",
+            "cycle-step2-title": "Search for candidate solutions",
+            "cycle-step2-desc": "Identify potential solutions",
+            "cycle-step3-title": "Solution validation",
+            "cycle-step3-desc": "Choose the best solution",
+            "cycle-step4-title": "Solution implementation",
+            "cycle-step4-desc": "Deploy the solution",
+            "cycle-step5-title": "Evaluation and improvement",
+            "cycle-step5-desc": "Collect feedback and improve",
+            "history": [
+                {
+                    "year": "2001",
+                    "title": "The Foundations",
+                    "sub": "Initial focus: Computer hardware and office automation supplier.",
+                    "desc": "Creation under the name <strong>Abdennadher Computer Services</strong>."
+                },
+                {
+                    "year": "2007",
+                    "title": "Strategic Transformation",
+                    "sub": "Complete transition to the role of integrator and global IT solutions provider.",
+                    "desc": "Evolution towards <strong>Advanced Computer Solutions (ACS)</strong>."
+                },
+                {
+                    "year": "2009",
+                    "title": "Ciel / Sage 50 Partner",
+                    "sub": "First strategic partnership in the field of management and accounting.",
+                    "desc": "Becoming an <strong>official partner</strong> of Ciel (Sage 50)."
+                },
+                {
+                    "year": "2014",
+                    "title": "Wavesoft Partner",
+                    "sub": "Strengthening the ERP and integrated management offering for businesses.",
+                    "desc": "Becoming an <strong>official partner</strong> of Wavesoft."
+                },
+                {
+                    "year": "2016",
+                    "title": "Adoption of ISO 9001 Quality Culture",
+                    "sub": "Commitment to excellence and customer satisfaction through rigorous processes.",
+                    "desc": "Adoption of <strong>quality culture</strong> according to ISO 9001 standard."
+                },
+                {
+                    "year": "2019",
+                    "title": "ISO 27001 Certification",
+                    "sub": "Official recognition of excellence in information security.",
+                    "desc": "<strong>Team certification</strong> according to ISO 27001 standard."
+                },
+                {
+                    "year": "2022",
+                    "title": "Official Oxacloud Partner Sfax and South",
+                    "sub": "Expanding cloud and hosting offering for companies in the region.",
+                    "desc": "Becoming an <strong>official Oxacloud partner</strong> for the Sfax and South region."
+                },
+                {
+                    "year": "Today",
+                    "title": "The Global Approach",
+                    "sub": "",
+                    "desc": "Study, Audit and Consulting\nProject management\nRigorous documentation\nProcess approach and continuous improvement"
+                }
+            ],
+            "cycle": [
+                {
+                    "title": "Client needs analysis",
+                    "desc": "Listen and understand the client's needs"
+                },
+                {
+                    "title": "Search for candidate solutions",
+                    "desc": "Identify potential solutions"
+                },
+                {
+                    "title": "Solution validation",
+                    "desc": "Choose the best solution"
+                },
+                {
+                    "title": "Solution implementation",
+                    "desc": "Deploy the solution"
+                },
+                {
+                    "title": "Evaluation and improvement",
+                    "desc": "Collect feedback and improve"
+                }
+            ]
+        },
+        "services": {
+            "title": "Our Areas of Expertise",
+            "sub": "Custom services to modernize your infrastructure",
+            "items": [
+                {
+                    "id": "infra",
+                    "icon": "fa-server",
+                    "title": "Infrastructure & Virtualization",
+                    "desc": "Move from a physical environment to a more agile, efficient and scalable virtual platform.",
+                    "link": "service finale.html#infra"
+                },
+                {
+                    "id": "securite",
+                    "icon": "fa-shield-alt",
+                    "title": "Network Security & UTM Shield",
+                    "desc": "UTM (Unified Threat Management) solution ensuring complete protection of your network perimeter.",
+                    "link": "service finale.html#securite"
+                },
+                {
+                    "id": "infogerance",
+                    "icon": "fa-headset",
+                    "title": "Managed Services & Support",
+                    "desc": "Managed services adapted to your needs to ensure the continuity and performance of your IT infrastructure.",
+                    "link": "service finale.html#infogerance"
+                },
+                {
+                    "id": "erp",
+                    "icon": "fa-chart-pie",
+                    "title": "ERP / PGI",
+                    "desc": "An integrated management solution WaveSoft to unify all company data.",
+                    "link": "service finale.html#erp"
+                },
+                {
+                    "id": "telephonie",
+                    "icon": "fa-phone-alt",
+                    "title": "IP Telephony",
+                    "desc": "A unified IP telephony solution to merge your computer and telephone network.",
+                    "link": "service finale.html#telephonie"
+                }
+            ]
+        },
+        "blog": {
+            "articles": [
+                {
+                    "id": 1,
+                    "category": "nouveaute",
+                    "image": "https://picsum.photos/id/1/800/500",
+                    "title": "New version of our WaveSoft ERP solution",
+                    "excerpt": "Discover the new features of WaveSoft to optimize your business management.",
+                    "content": "We are pleased to announce the launch of the new version of WaveSoft, our certified ERP solution. This update brings significant improvements in:\n\n• Supply chain management\n• Enriched HR module with skills management\n• Advanced dashboards and analytics\n• Modernized and intuitive user interface\n\nContact us for a personalized demonstration of these new features."
+                },
+                {
+                    "id": 2,
+                    "category": "conseil",
+                    "image": "https://picsum.photos/id/26/800/500",
+                    "title": "5 best practices to secure your IT infrastructure",
+                    "excerpt": "Protect your data and systems with these 5 essential cybersecurity tips.",
+                    "content": "Cybersecurity is a major issue for all companies today. Here are 5 best practices to adopt:\n\n1. Regularly update your systems and software\n2. Use strong passwords and two-factor authentication\n3. Train your employees on cyber risks\n4. Back up your critical data\n5. Conduct an annual security audit\n\nOur team of experts is at your disposal to support you in implementing these best practices."
+                },
+                {
+                    "id": 3,
+                    "category": "nouveaute",
+                    "image": "https://picsum.photos/id/96/800/500",
+                    "title": "ACSsfax celebrates 25 years of IT expertise",
+                    "excerpt": "A look back at 25 years of innovation and support for Tunisian companies.",
+                    "content": "In 2026, ACSsfax celebrates its 25th anniversary. Since 2001, we have been supporting companies in their digital transformation with passion and professionalism.\n\n• Over 1000 projects delivered\n• A team of 15 dedicated experts\n• Partnerships with market leaders\n\nWe thank our clients and partners for their trust and loyalty. The adventure continues!"
+                },
+                {
+                    "id": 4,
+                    "category": "conseil",
+                    "image": "https://picsum.photos/id/20/800/500",
+                    "title": "The benefits of hybrid cloud for SMEs",
+                    "excerpt": "Why adopt a hybrid cloud strategy? Discover its benefits for your business.",
+                    "content": "Hybrid cloud combines the advantages of public and private cloud. For SMEs, this offers:\n\n• Flexibility and scalability\n• Enhanced security for sensitive data\n• Cost optimization\n• Business continuity guaranteed\n\nOur team helps you define the cloud strategy best suited to your specific needs."
+                },
+                {
+                    "id": 5,
+                    "category": "nouveaute",
+                    "image": "https://picsum.photos/id/30/800/500",
+                    "title": "New partnership with Grandstream for IP telephony",
+                    "excerpt": "ACSsfax becomes a certified Grandstream partner to offer IP telephony solutions.",
+                    "content": "We are proud to announce our new partnership with Grandstream, a world leader in unified communications solutions.\n\nThis partnership allows us to offer:\n\n• High-end VoIP solutions\n• High-performance IPBX systems\n• Unified communications\n• Certified technical support\n\nContact us to learn more about our new telephony offers."
+                },
+                {
+                    "id": 6,
+                    "category": "conseil",
+                    "image": "https://picsum.photos/id/48/800/500",
+                    "title": "How to choose your managed services provider?",
+                    "excerpt": "The essential criteria for selecting the right partner for your IT infrastructure.",
+                    "content": "Choosing a managed services provider is a strategic decision for your company. Here are the criteria to consider:\n\n• Experience and references\n• Responsiveness and proposed SLAs\n• Range of technical skills\n• Ability to evolve with your needs\n• Value for money\n\nOur team supports you in this reflection to help you make the best choice."
+                }
+            ],
+            "blog-hero-title": "Blog & News",
+            "blog-hero-sub": "Discover our latest articles, news and tips to optimize your IT infrastructure",
+            "filter-all": "All",
+            "filter-news": "News",
+            "filter-tips": "Tips"
+        },
+        "contact": {
+            "hero-title": "Let's talk about your IT project",
+            "hero-sub": "A technical question? A need for managed services? We are here to listen.",
+            "label-firstname": "First name",
+            "label-lastname": "Last name",
+            "label-company": "Company",
+            "label-email": "Professional email",
+            "label-phone": "Phone",
+            "label-interest": "I am interested in...",
+            "label-message": "Your message",
+            "placeholder-firstname": "Your first name",
+            "placeholder-lastname": "Your last name",
+            "placeholder-company": "Your company name",
+            "placeholder-email": "your@email.com",
+            "placeholder-phone": "+216 XX XXX XXX",
+            "placeholder-message": "Describe your project or need...",
+            "option-default": "Select a service",
+            "option-infogerance": "Managed Services & Support",
+            "option-infrastructure": "Infrastructure & Security",
+            "option-erp": "ERP & PGI",
+            "option-telephonie": "IP Telephony",
+            "btn-submit": "Send request",
+            "info-title": "Our contact details",
+            "hours-mon-fri": "Mon-Fri:",
+            "hours-sat": "Saturday: 08:30 - 14:00",
+            "address": "Road Teniour Km 3, Road Taoufik El Hakim, Béchir Tlili 3023",
+            "phone": "+216 50 541 414 / +216 74 214 551",
+            "email": "contact@acssfax.com",
+            "hours": "Mon-Fri: 09:00 - 18:00",
+            "title": "Let's talk about your IT project",
+            "sub": "A technical question? A need for managed services? We are here to listen."
+        },
+        "partners": {
+            "items": [
+                {
+                    "name": "Partner 1",
+                    "logo": "photo/WhatsApp Image 2026-06-19 at 14.51.44.jpeg"
+                },
+                {
+                    "name": "Partner 2",
+                    "logo": "photo/WhatsApp Image 2026-06-19 at 14.51.44 (3).jpeg"
+                },
+                {
+                    "name": "Partner 3",
+                    "logo": "photo/WhatsApp Image 2026-06-19 at 14.51.44 (2).jpeg"
+                },
+                {
+                    "name": "Partner 4",
+                    "logo": "photo/WhatsApp Image 2026-06-19 at 14.51.44 (1).jpeg"
+                }
+            ]
+        },
+        "footer": [],
+        "address": "Road Teniour Km 3, Road Taoufik El Hakim, Béchir Tlili 3023",
+        "nav-home": "Home",
+        "nav-about": "About Us",
+        "nav-services": "Services",
+        "nav-blog": "Blog & News",
+        "nav-contact": "Contact",
+        "contact-title": "Focus on your business, <br><span>let IT for us!</span>",
+        "contact-sub": "Entrust your IT infrastructure to our experts and focus on your core business.",
+        "form-firstname": "First name *",
+        "form-lastname": "Last name *",
+        "form-company": "Company *",
+        "form-email": "Email *",
+        "form-phone": "Phone *",
+        "form-message": "Your message...",
+        "form-submit": "Send",
+        "footer-about": "ACS Sfax is an IT services company offering a single point of contact for all IT, office automation and communication needs, including advice, acquisitions and follow-up.",
+        "footer-services": "Services",
+        "footer-service1": "Infrastructure & Security",
+        "footer-service2": "Managed Services & Support",
+        "footer-service3": "ERP / PGI",
+        "footer-service4": "IP Telephony",
+        "footer-contact": "Contact",
+        "footer-links": "Links",
+        "footer-link-home": "Home",
+        "footer-link-about": "About Us",
+        "footer-link-services": "Services",
+        "footer-link-blog": "Blog & News",
+        "footer-link-contact": "Contact",
+        "footer-links2": "Links",
+        "footer-link-home2": "Home",
+        "footer-link-about2": "About Us",
+        "footer-link-services2": "Services",
+        "footer-link-blog2": "Blog & News",
+        "footer-link-contact2": "Contact",
+        "services_details": {
+            "hero-title": "IT solutions that<br>make the difference",
+            "hero-sub": "Managed services, Cloud, Cybersecurity, ERP: we take care of your entire information system",
+            "s1-title": "Infrastructure & Virtualization",
+            "s1-sub": "Transform your IT infrastructure",
+            "s1-desc": "Move from a physical environment to a more agile, efficient and scalable virtual platform.",
+            "s1-f1": "Microsoft Administration (Windows Server, Active Directory)",
+            "s1-f2": "Resource optimization through virtualization (Hypervisors)",
+            "s1-f3": "Enhanced security with DRP and simplified high availability",
+            "s1-f4": "Cost reduction and scalable infrastructure towards Private Cloud",
+            "s1-btn": "Request an audit",
+            "s2-title": "Network Security & UTM Shield",
+            "s2-sub": "Complete protection of your network perimeter",
+            "s2-desc": "UTM (Unified Threat Management) solution ensuring complete control of incoming and outgoing flows.",
+            "s2-f1": "URL filtering and network flow control",
+            "s2-f2": "Strict segmentation and access security",
+            "s2-f3": "Secure Wi-Fi and resource management",
+            "s2-f4": "Bandwidth optimization and advanced protection",
+            "s2-btn": "Request an audit",
+            "s3-title": "Managed Services: Custom contracts according to your SLA",
+            "s3-sub": "Curative support and proactive monitoring",
+            "s3-desc": "Managed services adapted to your needs to ensure the continuity and performance of your IT infrastructure.",
+            "s3-f1": "<strong>User Support (Help Desk)</strong>: response according to defined deadlines and urgencies",
+            "s3-f2": "<strong>IT Infrastructure Management</strong>: proactive management of servers and networks",
+            "s3-f3": "<strong>Assets Management</strong>: expert management of workstation fleet",
+            "s3-f4": "<strong>Backups Management</strong>: internal and remote backup (3-2-1 rule)",
+            "s3-btn": "Request a quote",
+            "s4-title": "ERP - PGI: Centralize your business processes",
+            "s4-sub": "Certified WaveSoft Partner",
+            "s4-desc": "An integrated management solution WaveSoft to unify all company data.",
+            "s4-f1": "<strong>Certified WaveSoft Partner</strong> (French Publisher since 2003)",
+            "s4-f2": "<strong>Opening & Integration</strong>: Secure Transfer Automate",
+            "s4-f3": "Business modules: Commercial Management, CRM, Finance, Production, POS",
+            "s4-f4": "Centralized database to unify information",
+            "s4-btn": "Discover our ERP",
+            "s5-title": "IP Telephony: Leverage your network for voice",
+            "s5-sub": "Certified Grandstream Partner Integrator",
+            "s5-desc": "A unified IP telephony solution to merge your computer and telephone network.",
+            "s5-f1": "<strong>Complete ecosystem</strong>: IP PBX, HD IP phones, USB headsets",
+            "s5-f2": "<strong>Mobility & Teleworking</strong>: OpenVPN, smartphone as extension",
+            "s5-f3": "<strong>Total control</strong>: traceability, recording, IVR routing",
+            "s5-f4": "Elimination of roaming costs",
+            "s5-btn": "Configure my telephony",
+            "faq-title": "Frequently Asked Questions",
+            "faq-q1": "What are your response times in case of emergency?",
+            "faq-a1": "For clients with managed services contracts with priority support, we guarantee intervention within 2 hours for critical emergencies and within 4 hours for major incidents.",
+            "faq-q2": "Do you offer contracts without commitment?",
+            "faq-a2": "Yes, we offer options without duration commitment, as well as annual contracts with preferential rates. We adapt to your needs.",
+            "faq-q3": "Can we combine several services?",
+            "faq-a3": "Absolutely! Most of our clients combine managed services, cybersecurity and cloud. We create custom packages with a single point of contact.",
+            "faq-q4": "How does the free audit work?",
+            "faq-a4": "An expert contacts you within 24h, on-site or remote audit of 2-3h, then detailed report within 5 working days with no commitment."
+        },
+        "form-title": "Send us a message",
+        "form-sub": "Response within 24 business hours"
+    },
+    "ar": {
+        "accueil": {
+            "hero-title": "حلول تكنولوجيا المعلومات المنظمة والآمنة",
+            "hero-sub": "إدارة خدمات تكنولوجيا المعلومات والدعم، البنية التحتية والأمن، نظم تخطيط موارد المؤسسات، الهاتف عبر الإنترنت: دعم كامل من الألف إلى الياء.",
+            "video-title": "لماذا <span>ACS</span>؟",
+            "stats-title": "أداؤنا",
+            "stats1": "سنوات من الخبرة",
+            "stats2": "وقت الاستجابة (ساعة)",
+            "stats3": "مشاريع تكنولوجيا المعلومات المنجزة",
+            "process-title": "مرافقة العملاء من الألف إلى الياء",
+            "process-plan-label": "تخطيط",
+            "process-plan-1": "النتائج المتوقعة",
+            "process-plan-2": "الأهداف",
+            "process-plan-3": "المخاطر",
+            "process-plan-4": "الموارد اللازمة",
+            "process-do-label": "تنفيذ",
+            "process-do-1": "التنفيذ",
+            "process-do-2": "العمليات",
+            "process-do-3": "الأنشطة",
+            "process-do-4": "الوظائف",
+            "process-check-label": "تدقيق",
+            "process-check-1": "النتائج / الأهداف",
+            "process-check-2": "المخاطر المسيطر عليها",
+            "process-act-label": "تنفيذ",
+            "process-act-1": "تحليل",
+            "process-act-2": "تحسين",
+            "partners-title": "شركاؤنا",
+            "why-title": "لماذا تختار ACS sfax؟",
+            "why1-title": "أكثر من 20 عاماً من الخبرة في تكنولوجيا المعلومات",
+            "why1-desc": "منذ عام 2001، ترافق ACS الشركات في تحولها الرقمي بخبرة راسخة في البنية التحتية والأمن وأنظمة تخطيط الموارد.",
+            "why2-title": "حلول شاملة",
+            "why2-desc": "تغطي ACS جميع احتياجات تكنولوجيا المعلومات: البنية التحتية، الإدارة، الأمن السيبراني، نظم تخطيط الموارد، الهاتف عبر الإنترنت، حلول السحابة والاستضافة.",
+            "why3-title": "حلول مصممة حسب الطلب",
+            "why3-desc": "يتم دراسة كل مشروع وفقاً لاحتياجات العميل من خلال نهج قائم على التدقيق والاستشارة وإدارة المشاريع والتحسين المستمر.",
+            "trust-title": "الثقة الممنوحة لـ ACS",
+            "trust-desc": "تتجلى جودة بنيتنا التحتية ودقة إدارتنا من خلال ولاء شركائنا. من الصناعة المعدنية إلى توزيع التجزئة، يثقون بنا في استمرارية نشاطهم."
+        },
+        "apropos": {
+            "hero-title": "شريكك في تكنولوجيا المعلومات <br>منذ 2001",
+            "hero-sub": "أكثر من 20 عاماً من الخبرة في تكنولوجيا المعلومات لخدمة الشركات التونسية",
+            "history-title": "تاريخنا",
+            "history-sub": "من الرؤية إلى الواقع، نظرة على عقدين من الالتزام",
+            "t1-title": "الأساسيات",
+            "t1-desc": "التأسيس تحت اسم <strong>Abdennadher Computer Services</strong>.",
+            "t1-sub": "التركيز الأولي: مورد لأجهزة الكمبيوتر والأتمتة المكتبية.",
+            "t2-title": "شريك Ciel / Sage 50",
+            "t2-desc": "تصبح <strong>شريكاً رسمياً</strong> لـ Ciel (Sage 50).",
+            "t2-sub": "أول شراكة استراتيجية في مجال الإدارة والمحاسبة.",
+            "t3-title": "التحول الاستراتيجي",
+            "t3-desc": "التطور نحو <strong>Advanced Computer Solutions (ACS)</strong>.",
+            "t3-sub": "الانتقال الكامل إلى دور المدمج ومزود حلول تكنولوجيا المعلومات العالمية.",
+            "t4-title": "شريك Wavesoft",
+            "t4-desc": "تصبح <strong>شريكاً رسمياً</strong> لـ Wavesoft.",
+            "t4-sub": "تعزيز عرض نظم تخطيط الموارد والإدارة المتكاملة للشركات.",
+            "t5-title": "اعتماد ثقافة الجودة ISO 9001",
+            "t5-desc": "اعتماد <strong>ثقافة الجودة</strong> وفقاً لمعيار ISO 9001.",
+            "t5-sub": "الالتزام بالتميز ورضا العملاء من خلال عمليات صارمة.",
+            "t6-title": "شهادة ISO 27001",
+            "t6-desc": "<strong>شهادة الفريق</strong> وفقاً لمعيار ISO 27001.",
+            "t6-sub": "اعتراف رسمي بالتميز في مجال أمن المعلومات.",
+            "t7-title": "شريك رسمي Oxacloud صفاقس والجنوب",
+            "t7-desc": "تصبح <strong>شريكاً رسمياً</strong> لـ Oxacloud لمنطقة صفاقس والجنوب.",
+            "t7-sub": "توسيع عرض السحابة والاستضافة للشركات في المنطقة.",
+            "t8-year": "اليوم",
+            "t8-title": "النهج الشامل",
+            "t8-desc1": "الدراسة والتدقيق والاستشارات",
+            "t8-desc2": "إدارة المشاريع",
+            "t8-desc3": "توثيق صارم",
+            "t8-desc4": "نهج العمليات والتحسين المستمر",
+            "mission1": {
+                "title": "عملك",
+                "sub": "تطوير نموك",
+                "bullets": [
+                    "تركيز طاقتك ووقتك على نشاطك الأساسي",
+                    "الابتكار وتطوير عملك",
+                    "ولاء عملائك"
+                ]
+            },
+            "mission2": {
+                "title": "مهمتنا",
+                "sub": "جعل تكنولوجيا المعلومات دعمك الأكثر موثوقية",
+                "bullets": [
+                    "ضمان توفر وأمن واستمرارية نظام معلوماتك بشكل مطلق",
+                    "أن تكون شريكك الموثوق",
+                    "مرافقتك في تحولك الرقمي"
+                ]
+            },
+            "mission-title": "نجاحك، مهمتنا",
+            "mission1-title": "عملك",
+            "mission1-sub": "تطوير نموك",
+            "mission1-1": "تركيز طاقتك ووقتك على نشاطك الأساسي",
+            "mission1-2": "الابتكار وتطوير عملك",
+            "mission1-3": "ولاء عملائك",
+            "mission2-title": "مهمتنا",
+            "mission2-sub": "جعل تكنولوجيا المعلومات دعمك الأكثر موثوقية",
+            "mission2-1": "ضمان توفر وأمن واستمرارية نظام معلوماتك بشكل مطلق",
+            "mission2-2": "أن تكون شريكك الموثوق",
+            "mission2-3": "مرافقتك في تحولك الرقمي",
+            "approach": {
+                "title": "جهة اتصال واحدة لاحتياجاتك في تكنولوجيا المعلومات",
+                "desc": "يتقارب نهجنا وجهودنا نحو المفهوم الذي يسمح للعميل بالحصول على <span class=\"highlight\">جهة اتصال واحدة</span> لتلبية جميع احتياجاته في تكنولوجيا المعلومات والأتمتة المكتبية والاتصالات، من حيث الاستشارة والاقتناء والمتابعة.",
+                "desc2": "الهدف هو تمكينهم من <span class=\"highlight\">تركيز طاقتهم ووقتهم</span> في تطوير أعمالهم الخاصة."
+            },
+            "approach-title": "جهة اتصال واحدة لاحتياجاتك في تكنولوجيا المعلومات",
+            "approach-desc": "يتقارب نهجنا وجهودنا نحو المفهوم الذي يسمح للعميل بالحصول على <span class=\"highlight\">جهة اتصال واحدة</span> لتلبية جميع احتياجاته في تكنولوجيا المعلومات والأتمتة المكتبية والاتصالات، من حيث الاستشارة والاقتناء والمتابعة.",
+            "approach-desc2": "الهدف هو تمكينهم من <span class=\"highlight\">تركيز طاقتهم ووقتهم</span> في تطوير أعمالهم الخاصة.",
+            "cycle-title": "دورة معالجة الاحتياجات",
+            "cycle-step1-title": "تحليل احتياجات العميل",
+            "cycle-step1-desc": "الاستماع وفهم احتياجات العميل",
+            "cycle-step2-title": "البحث عن حلول مرشحة",
+            "cycle-step2-desc": "تحديد الحلول المحتملة",
+            "cycle-step3-title": "التحقق من صحة الحل",
+            "cycle-step3-desc": "اختيار أفضل حل",
+            "cycle-step4-title": "تنفيذ الحل",
+            "cycle-step4-desc": "نشر الحل",
+            "cycle-step5-title": "التقييم والتحسين",
+            "cycle-step5-desc": "جمع الملاحظات والتحسين",
+            "history": [
+                {
+                    "year": "2001",
+                    "title": "الأساسيات",
+                    "sub": "التركيز الأولي: مورد لأجهزة الكمبيوتر والأتمتة المكتبية.",
+                    "desc": "التأسيس تحت اسم <strong>Abdennadher Computer Services</strong>."
+                },
+                {
+                    "year": "2007",
+                    "title": "التحول الاستراتيجي",
+                    "sub": "الانتقال الكامل إلى دور المدمج ومزود حلول تكنولوجيا المعلومات العالمية.",
+                    "desc": "التطور نحو <strong>Advanced Computer Solutions (ACS)</strong>."
+                },
+                {
+                    "year": "2009",
+                    "title": "شريك Ciel / Sage 50",
+                    "sub": "أول شراكة استراتيجية في مجال الإدارة والمحاسبة.",
+                    "desc": "تصبح <strong>شريكاً رسمياً</strong> لـ Ciel (Sage 50)."
+                },
+                {
+                    "year": "2014",
+                    "title": "شريك Wavesoft",
+                    "sub": "تعزيز عرض نظم تخطيط الموارد والإدارة المتكاملة للشركات.",
+                    "desc": "تصبح <strong>شريكاً رسمياً</strong> لـ Wavesoft."
+                },
+                {
+                    "year": "2016",
+                    "title": "اعتماد ثقافة الجودة ISO 9001",
+                    "sub": "الالتزام بالتميز ورضا العملاء من خلال عمليات صارمة.",
+                    "desc": "اعتماد <strong>ثقافة الجودة</strong> وفقاً لمعيار ISO 9001."
+                },
+                {
+                    "year": "2019",
+                    "title": "شهادة ISO 27001",
+                    "sub": "اعتراف رسمي بالتميز في مجال أمن المعلومات.",
+                    "desc": "<strong>شهادة الفريق</strong> وفقاً لمعيار ISO 27001."
+                },
+                {
+                    "year": "2022",
+                    "title": "شريك رسمي Oxacloud صفاقس والجنوب",
+                    "sub": "توسيع عرض السحابة والاستضافة للشركات في المنطقة.",
+                    "desc": "تصبح <strong>شريكاً رسمياً</strong> لـ Oxacloud لمنطقة صفاقس والجنوب."
+                },
+                {
+                    "year": "اليوم",
+                    "title": "النهج الشامل",
+                    "sub": "",
+                    "desc": "الدراسة والتدقيق والاستشارات\nإدارة المشاريع\nتوثيق صارم\nنهج العمليات والتحسين المستمر"
+                }
+            ],
+            "cycle": [
+                {
+                    "title": "تحليل احتياجات العميل",
+                    "desc": "الاستماع وفهم احتياجات العميل"
+                },
+                {
+                    "title": "البحث عن حلول مرشحة",
+                    "desc": "تحديد الحلول المحتملة"
+                },
+                {
+                    "title": "التحقق من صحة الحل",
+                    "desc": "اختيار أفضل حل"
+                },
+                {
+                    "title": "تنفيذ الحل",
+                    "desc": "نشر الحل"
+                },
+                {
+                    "title": "التقييم والتحسين",
+                    "desc": "جمع الملاحظات والتحسين"
+                }
+            ]
+        },
+        "services": {
+            "title": "مجالات خبرتنا",
+            "sub": "خدمات مخصصة لتحديث بنيتك التحتية",
+            "items": [
+                {
+                    "id": "infra",
+                    "icon": "fa-server",
+                    "title": "البنية التحتية والافتراضية",
+                    "desc": "انتقل من بيئة مادية إلى منصة افتراضية أكثر مرونة وأداء وقابلية للتطوير.",
+                    "link": "service finale.html#infra"
+                },
+                {
+                    "id": "securite",
+                    "icon": "fa-shield-alt",
+                    "title": "أمن الشبكات وجدار الحماية UTM",
+                    "desc": "حل UTM (إدارة التهديدات الموحدة) يضمن تحكماً كاملاً في التدفقات الواردة والصادرة.",
+                    "link": "service finale.html#securite"
+                },
+                {
+                    "id": "infogerance",
+                    "icon": "fa-headset",
+                    "title": "الإدارة والدعم",
+                    "desc": "خدمات إدارة مخصصة لاحتياجاتك لضمان استمرارية وأداء البنية التحتية لتكنولوجيا المعلومات الخاصة بك.",
+                    "link": "service finale.html#infogerance"
+                },
+                {
+                    "id": "erp",
+                    "icon": "fa-chart-pie",
+                    "title": "نظم تخطيط الموارد / ERP",
+                    "desc": "حل إدارة متكامل WaveSoft لتوحيد جميع بيانات الشركة.",
+                    "link": "service finale.html#erp"
+                },
+                {
+                    "id": "telephonie",
+                    "icon": "fa-phone-alt",
+                    "title": "الهاتف عبر الإنترنت",
+                    "desc": "حل هاتف عبر الإنترنت موحد لدمج شبكة الكمبيوتر والهاتف الخاصة بك.",
+                    "link": "service finale.html#telephonie"
+                }
+            ]
+        },
+        "blog": {
+            "articles": [
+                {
+                    "id": 1,
+                    "category": "nouveaute",
+                    "image": "https://picsum.photos/id/1/800/500",
+                    "title": "إصدار جديد من حل ERP WaveSoft",
+                    "excerpt": "اكتشف الميزات الجديدة لـ WaveSoft لتحسين إدارة عملك.",
+                    "content": "يسرنا الإعلان عن إطلاق الإصدار الجديد من WaveSoft، حل ERP المعتمد لدينا. يجلب هذا التحديث تحسينات كبيرة في:\n\n• إدارة سلسلة التوريد\n• وحدة الموارد البشرية المحسنة مع إدارة المهارات\n• لوحات تحكم متقدمة وتحليلات\n• واجهة مستخدم حديثة وبديهية\n\nاتصل بنا للحصول على عرض توضيحي شخصي لهذه الميزات الجديدة."
+                },
+                {
+                    "id": 2,
+                    "category": "conseil",
+                    "image": "https://picsum.photos/id/26/800/500",
+                    "title": "5 ممارسات جيدة لتأمين البنية التحتية لتكنولوجيا المعلومات",
+                    "excerpt": "احمِ بياناتك وأنظمتك مع هذه النصائح الأساسية الخمسة في الأمن السيبراني.",
+                    "content": "يشكل الأمن السيبراني اليوم قضية رئيسية لجميع الشركات. إليك 5 ممارسات جيدة يجب اعتمادها:\n\n1. تحديث أنظمتك وبرامجك بانتظام\n2. استخدام كلمات مرور قوية والمصادقة الثنائية\n3. تدريب موظفيك على المخاطر السيبرانية\n4. نسخ بياناتك الحيوية احتياطياً\n5. إجراء تدقيق أمني سنوي\n\nفريق خبرائنا في خدمتك لمرافقتك في تنفيذ هذه الممارسات الجيدة."
+                },
+                {
+                    "id": 3,
+                    "category": "nouveaute",
+                    "image": "https://picsum.photos/id/96/800/500",
+                    "title": "ACSsfax تحتفل بـ 25 عاماً من الخبرة في تكنولوجيا المعلومات",
+                    "excerpt": "نظرة على 25 عاماً من الابتكار ودعم الشركات التونسية.",
+                    "content": "في عام 2026، تحتفل ACSsfax بمرور 25 عاماً على تأسيسها. منذ عام 2001، نرافق الشركات في تحولها الرقمي بشغف واحترافية.\n\n• أكثر من 1000 مشروع منجز\n• فريق من 15 خبيراً مخصصاً\n• شراكات مع قادة السوق\n\nنشكر عملاءنا وشركاءنا على ثقتهم وولائهم. المغامرة مستمرة!"
+                },
+                {
+                    "id": 4,
+                    "category": "conseil",
+                    "image": "https://picsum.photos/id/20/800/500",
+                    "title": "فوائد السحابة الهجينة للشركات الصغيرة والمتوسطة",
+                    "excerpt": "لماذا تبني استراتيجية السحابة الهجينة؟ اكتشف فوائدها لعملك.",
+                    "content": "تجمع السحابة الهجينة بين مزايا السحابة العامة والخاصة. للشركات الصغيرة والمتوسطة، يوفر هذا:\n\n• المرونة وقابلية التوسع\n• أمان معزز للبيانات الحساسة\n• تحسين التكاليف\n• استمرارية الأعمال مضمونة\n\nيساعدك فريقنا في تحديد استراتيجية السحابة الأنسب لاحتياجاتك الخاصة."
+                },
+                {
+                    "id": 5,
+                    "category": "nouveaute",
+                    "image": "https://picsum.photos/id/30/800/500",
+                    "title": "شراكة جديدة مع Grandstream للهاتف عبر الإنترنت",
+                    "excerpt": "تصبح ACSsfax شريكاً معتمداً لـ Grandstream لتقديم حلول الهاتف عبر الإنترنت.",
+                    "content": "نحن فخورون بالإعلان عن شراكتنا الجديدة مع Grandstream، الرائد العالمي في حلول الاتصالات الموحدة.\n\nتسمح لنا هذه الشراكة بتقديم:\n\n• حلول VoIP عالية الجودة\n• أنظمة IPBX عالية الأداء\n• اتصالات موحدة\n• دعم فني معتمد\n\nاتصل بنا لمعرفة المزيد عن عروض الهاتف الجديدة لدينا."
+                },
+                {
+                    "id": 6,
+                    "category": "conseil",
+                    "image": "https://picsum.photos/id/48/800/500",
+                    "title": "كيف تختار مزود خدمات الإدارة الخاص بك؟",
+                    "excerpt": "المعايير الأساسية لاختيار الشريك المناسب للبنية التحتية لتكنولوجيا المعلومات الخاصة بك.",
+                    "content": "اختيار مزود خدمات الإدارة هو قرار استراتيجي لشركتك. إليك المعايير التي يجب مراعاتها:\n\n• الخبرة والمراجع\n• الاستجابة واتفاقيات مستوى الخدمة المقترحة\n• نطاق المهارات التقنية\n• القدرة على التطور مع احتياجاتك\n• نسبة الجودة إلى السعر\n\nفريقنا يرافقك في هذا التفكير لمساعدتك في اتخاذ أفضل اختيار."
+                }
+            ],
+            "blog-hero-title": "المدونة والأخبار",
+            "blog-hero-sub": "اكتشف أحدث مقالاتنا وأخبارنا ونصائحنا لتحسين البنية التحتية لتكنولوجيا المعلومات الخاصة بك",
+            "filter-all": "الكل",
+            "filter-news": "جديد",
+            "filter-tips": "نصائح"
+        },
+        "contact": {
+            "hero-title": "دعنا نتحدث عن مشروع تكنولوجيا المعلومات الخاص بك",
+            "hero-sub": "سؤال تقني؟ حاجة لخدمات الإدارة؟ نحن هنا للاستماع إليك.",
+            "label-firstname": "الاسم الأول",
+            "label-lastname": "اسم العائلة",
+            "label-company": "الشركة",
+            "label-email": "البريد الإلكتروني المهني",
+            "label-phone": "الهاتف",
+            "label-interest": "أنا مهتم بـ...",
+            "label-message": "رسالتك",
+            "placeholder-firstname": "اسمك الأول",
+            "placeholder-lastname": "اسم عائلتك",
+            "placeholder-company": "اسم شركتك",
+            "placeholder-email": "your@email.com",
+            "placeholder-phone": "+216 XX XXX XXX",
+            "placeholder-message": "صف مشروعك أو حاجتك...",
+            "option-default": "اختر خدمة",
+            "option-infogerance": "خدمات الإدارة والدعم",
+            "option-infrastructure": "البنية التحتية والأمن",
+            "option-erp": "نظم تخطيط الموارد / ERP",
+            "option-telephonie": "الهاتف عبر الإنترنت",
+            "btn-submit": "إرسال الطلب",
+            "info-title": "معلومات الاتصال بنا",
+            "hours-mon-fri": "الإثنين - الجمعة:",
+            "hours-sat": "السبت: 08:30 - 14:00",
+            "address": "طريق تنيور كلم 3، طريق توفيق الحكيم، بشير تليلي 3023",
+            "phone": "+216 50 541 414 / +216 74 214 551",
+            "email": "contact@acssfax.com",
+            "hours": "الإثنين - الجمعة: 09:00 - 18:00",
+            "title": "دعنا نتحدث عن مشروع تكنولوجيا المعلومات الخاص بك",
+            "sub": "سؤال تقني؟ حاجة لخدمات الإدارة؟ نحن هنا للاستماع إليك."
+        },
+        "partners": {
+            "items": [
+                {
+                    "name": "شريك 1",
+                    "logo": "photo/WhatsApp Image 2026-06-19 at 14.51.44.jpeg"
+                },
+                {
+                    "name": "شريك 2",
+                    "logo": "photo/WhatsApp Image 2026-06-19 at 14.51.44 (3).jpeg"
+                },
+                {
+                    "name": "شريك 3",
+                    "logo": "photo/WhatsApp Image 2026-06-19 at 14.51.44 (2).jpeg"
+                },
+                {
+                    "name": "شريك 4",
+                    "logo": "photo/WhatsApp Image 2026-06-19 at 14.51.44 (1).jpeg"
+                }
+            ]
+        },
+        "footer": [],
+        "address": "طريق تنيور كلم 3، طريق توفيق الحكيم، بشير تليلي 3023",
+        "nav-home": "الرئيسية",
+        "nav-about": "من نحن",
+        "nav-services": "خدماتنا",
+        "nav-blog": "المدونة والأخبار",
+        "nav-contact": "اتصل بنا",
+        "contact-title": "ركز على عملك، <br><span>دع تكنولوجيا المعلومات لنا!</span>",
+        "contact-sub": "ثق في خبرائنا في البنية التحتية لتكنولوجيا المعلومات وركز على عملك الأساسي.",
+        "form-firstname": "الاسم الأول *",
+        "form-lastname": "اسم العائلة *",
+        "form-company": "الشركة *",
+        "form-email": "البريد الإلكتروني *",
+        "form-phone": "الهاتف *",
+        "form-message": "رسالتك...",
+        "form-submit": "إرسال",
+        "footer-about": "ACS صفاقس هي شركة خدمات تكنولوجيا المعلومات تقدم جهة اتصال واحدة لجميع احتياجات تكنولوجيا المعلومات والأتمتة المكتبية والاتصالات، بما في ذلك الاستشارات والاقتناء والمتابعة.",
+        "footer-services": "خدماتنا",
+        "footer-service1": "البنية التحتية والأمن",
+        "footer-service2": "الإدارة والدعم",
+        "footer-service3": "نظم تخطيط الموارد / ERP",
+        "footer-service4": "الهاتف عبر الإنترنت",
+        "footer-contact": "اتصل بنا",
+        "footer-links": "روابط",
+        "footer-link-home": "الرئيسية",
+        "footer-link-about": "من نحن",
+        "footer-link-services": "خدماتنا",
+        "footer-link-blog": "المدونة والأخبار",
+        "footer-link-contact": "اتصل بنا",
+        "footer-links2": "روابط",
+        "footer-link-home2": "الرئيسية",
+        "footer-link-about2": "من نحن",
+        "footer-link-services2": "خدماتنا",
+        "footer-link-blog2": "المدونة والأخبار",
+        "footer-link-contact2": "اتصل بنا",
+        "services_details": {
+            "hero-title": "حلول تكنولوجيا المعلومات التي<br>تُحدث الفرق",
+            "hero-sub": "خدمات الإدارة، السحابة، الأمن السيبراني، نظم تخطيط الموارد: نتحمل المسؤولية الكاملة عن نظام معلوماتك",
+            "s1-title": "البنية التحتية والافتراضية",
+            "s1-sub": "حول بنيتك التحتية لتكنولوجيا المعلومات",
+            "s1-desc": "انتقل من بيئة مادية إلى منصة افتراضية أكثر مرونة وأداء وقابلية للتطوير.",
+            "s1-f1": "إدارة Microsoft (Windows Server، Active Directory)",
+            "s1-f2": "تحسين الموارد من خلال الافتراضية (Hyperviseurs)",
+            "s1-f3": "أمان معزز مع PRA وتوفر عالي مبسط",
+            "s1-f4": "تقليل التكاليف وبنية تحتية قابلة للتطوير نحو السحابة الخاصة",
+            "s1-btn": "طلب تدقيق",
+            "s2-title": "أمن الشبكات وجدار الحماية UTM",
+            "s2-sub": "حماية كاملة لمحيط شبكتك",
+            "s2-desc": "حل UTM (إدارة التهديدات الموحدة) يضمن تحكماً كاملاً في التدفقات الواردة والصادرة.",
+            "s2-f1": "تصفية عناوين URL والتحكم في تدفقات الشبكة",
+            "s2-f2": "تقسيم صارم وتأمين الوصول",
+            "s2-f3": "إدارة آمنة للواي فاي والموارد",
+            "s2-f4": "تحسين عرض النطاق الترددي والحماية المتقدمة",
+            "s2-btn": "طلب تدقيق",
+            "s3-title": "خدمات الإدارة: عقود مخصصة حسب اتفاقيات مستوى الخدمة الخاصة بك",
+            "s3-sub": "دعم علاجي ومراقبة استباقية",
+            "s3-desc": "خدمات إدارة مخصصة لاحتياجاتك لضمان استمرارية وأداء البنية التحتية لتكنولوجيا المعلومات الخاصة بك.",
+            "s3-f1": "<strong>دعم المستخدمين (Help Desk)</strong>: استجابة حسب المواعيد النهائية وحالات الطوارئ المحددة",
+            "s3-f2": "<strong>إدارة البنية التحتية لتكنولوجيا المعلومات</strong>: إدارة استباقية للخوادم والشبكات",
+            "s3-f3": "<strong>إدارة الأصول</strong>: إدارة خبراء لمجموعة محطات العمل",
+            "s3-f4": "<strong>إدارة النسخ الاحتياطي</strong>: نسخ احتياطي داخلي وبعيد (قاعدة 3-2-1)",
+            "s3-btn": "طلب عرض سعر",
+            "s4-title": "نظم تخطيط الموارد - ERP: مركزية عملياتك التجارية",
+            "s4-sub": "شريك معتمد WaveSoft",
+            "s4-desc": "حل إدارة متكامل WaveSoft لتوحيد جميع بيانات الشركة.",
+            "s4-f1": "<strong>شريك معتمد WaveSoft</strong> (ناشر فرنسي منذ 2003)",
+            "s4-f2": "<strong>الفتح والتكامل</strong>: أتمتة النقل الآمن",
+            "s4-f3": "وحدات الأعمال: إدارة المبيعات، CRM، المالية، الإنتاج، نقاط البيع",
+            "s4-f4": "قاعدة بيانات مركزية لتوحيد المعلومات",
+            "s4-btn": "اكتشف نظم تخطيط الموارد لدينا",
+            "s5-title": "الهاتف عبر الإنترنت: استفد من شبكتك للصوت",
+            "s5-sub": "مدمج وشريك معتمد Grandstream",
+            "s5-desc": "حل هاتف عبر الإنترنت موحد لدمج شبكة الكمبيوتر والهاتف الخاصة بك.",
+            "s5-f1": "<strong>نظام بيئي كامل</strong>: IP PBX، هواتف IP عالية الدقة، سماعات USB",
+            "s5-f2": "<strong>التنقل والعمل عن بعد</strong>: OpenVPN، الهاتف الذكي كامتداد",
+            "s5-f3": "<strong>تحكم كامل</strong>: التتبع، التسجيل، توجيه IVR",
+            "s5-f4": "إلغاء تكاليف التجوال",
+            "s5-btn": "تهيئة هاتفي",
+            "faq-title": "الأسئلة الشائعة",
+            "faq-q1": "ما هي أوقات الاستجابة الخاصة بك في حالات الطوارئ؟",
+            "faq-a1": "للعملاء الذين لديهم عقود إدارة مع دعم ذو أولوية، نضمن التدخل خلال ساعتين للطوارئ الحرجة وخلال 4 ساعات للحوادث الكبرى.",
+            "faq-q2": "هل تقدمون عقوداً بدون التزام؟",
+            "faq-a2": "نعم، نقدم صيغاً بدون التزام بالمدة، بالإضافة إلى عقود سنوية بأسعار تفضيلية. نتكيف مع احتياجاتك.",
+            "faq-q3": "هل يمكن الجمع بين عدة خدمات؟",
+            "faq-a3": "بالتأكيد! معظم عملائنا يجمعون بين خدمات الإدارة والأمن السيبراني والسحابة. ننشئ حزم مخصصة مع جهة اتصال واحدة.",
+            "faq-q4": "كيف يتم التدقيق المجاني؟",
+            "faq-a4": "يتصل بك خبير خلال 24 ساعة، تدقيق في الموقع أو عن بعد لمدة 2-3 ساعات، ثم تقرير مفصل خلال 5 أيام عمل دون أي التزام."
+        },
+        "form-title": "أرسل لنا رسالة",
+        "form-sub": "الرد خلال 24 ساعة عمل"
+    }
+}

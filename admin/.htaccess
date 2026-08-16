@@ -1,0 +1,4 @@
+AuthType Basic
+AuthName "Administration ACSsfax"
+AuthUserFile "C:/xampp/htdocs/acs f/.htpasswd"
+Require valid-user

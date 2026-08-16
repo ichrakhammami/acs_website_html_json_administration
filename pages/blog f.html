@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ACSsfax | Blog & Actualités - Nouveautés, Conseils IT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google reCAPTCHA -->
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #fff; color: #0a1c2f; line-height: 1.5; overflow-x: hidden; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+
+    :root { 
+      --accent-orange: #fb7e04; 
+      --accent-orange-dark: #e06e00;
+      --navbar-color: #073872;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: #073872;
+      z-index: 1100;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .navbar .container { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      border: 2px solid rgba(255,255,255,0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .logo-icon:hover {
+      transform: scale(1.04);
+      box-shadow: 0 6px 18px rgba(251, 126, 4, 0.3);
+      border-color: #fb7e04;
+    }
+    .logo-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 2rem; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { text-decoration: none; font-weight: 500; color: rgba(255,255,255,0.8); transition: 0.2s; font-size: 0.95rem; }
+    .nav-links a:hover, .nav-links a.active { color: #fb7e04; }
+
+    .lang-switcher {
+      display: flex;
+      gap: 4px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 30px;
+      padding: 4px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .lang-switcher button {
+      background: transparent;
+      border: none;
+      color: rgba(255,255,255,0.6);
+      font-weight: 600;
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-family: 'Inter', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .lang-switcher button.active {
+      background: #fb7e04;
+      color: white;
+    }
+    .lang-switcher button:hover:not(.active) {
+      color: white;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .menu-toggle { display: none; font-size: 1.6rem; background: none; border: none; cursor: pointer; color: #fff; }
+
+    /* ===== SECTION CONTACT ===== */
+    .contact-info-section {
+      background: #f8faff;
+      padding: 80px 0;
+    }
+    .contact-info-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .contact-info-text .badge {
+      display: inline-block;
+      background: rgba(251, 126, 4, 0.1);
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fb7e04;
+      margin-bottom: 1rem;
+    }
+    .contact-info-text h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #0a1c2f;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+    .contact-info-text h2 span {
+      color: #fb7e04;
+    }
+    .contact-info-text .sub-text {
+      font-size: 1.05rem;
+      color: #4b5563;
+      margin-bottom: 1.5rem;
+    }
+    .contact-info-text .features {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .contact-info-text .features div {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+      color: #2d3a5e;
+    }
+    .contact-info-text .features i {
+      color: #fb7e04;
+      font-size: 1.1rem;
+    }
+    .contact-info-card {
+      background: #ffffff;
+      border-radius: 1.5rem;
+      padding: 2.5rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      border: 1px solid #eef2ff;
+      transition: 0.3s;
+    }
+    .contact-info-card:hover {
+      border-color: #fb7e04;
+      box-shadow: 0 16px 48px rgba(251, 126, 4, 0.08);
+    }
+    .contact-info-card .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .contact-info-card .form-group {
+      margin-bottom: 1rem;
+    }
+    .contact-info-card input,
+    .contact-info-card textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid #eef2ff;
+      background: #f9fbfe;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      color: #0a1c2f;
+      transition: 0.3s;
+    }
+    .contact-info-card input::placeholder,
+    .contact-info-card textarea::placeholder {
+      color: #a0b4d0;
+    }
+    .contact-info-card input:focus,
+    .contact-info-card textarea:focus {
+      outline: none;
+      border-color: #fb7e04;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(251, 126, 4, 0.1);
+    }
+    .contact-info-card textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    /* ===== reCAPTCHA Container ===== */
+    .captcha-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+      padding: 0.5rem;
+      background: #fafcff;
+      border: 1px solid #cfdfed;
+      border-radius: 12px;
+      transition: 0.2s;
+      min-height: 78px;
+      align-items: center;
+    }
+    .captcha-container:hover {
+      border-color: #fb7e04;
+    }
+    .captcha-container .g-recaptcha {
+      transform: scale(0.95);
+      transform-origin: center;
+    }
+
+    .btn-submit-info {
+      background: #fb7e04;
+      border: none;
+      padding: 14px 36px;
+      border-radius: 40px;
+      color: white;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      width: 100%;
+    }
+    .btn-submit-info:hover {
+      background: #e06e00;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(251, 126, 4, 0.25);
+    }
+    .btn-submit-info:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .form-feedback-info {
+      margin-top: 1rem;
+      text-align: center;
+      color: #fb7e04;
+    }
+    .form-feedback-info.error {
+      color: #dc3545;
+    }
+
+    /* ===== HERO BLOG ===== */
+    .blog-hero {
+      position: relative;
+      min-height: 50vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(7,56,114,0.85) 0%, rgba(7,56,114,0.78) 50%, rgba(7,56,114,0.70) 100%);
+      overflow: hidden;
+      padding-top: 80px;
+      text-align: center;
+      color: white;
+    }
+    .blog-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('../photo/acc4.jpeg');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.20;
+      animation: slowZoom 20s ease-in-out infinite alternate;
+    }
+    @keyframes slowZoom { 0% { transform: scale(1); } 100% { transform: scale(1.1); } }
+    .blog-hero .container { position: relative; z-index: 2; }
+    .blog-hero h1 { font-size: 3.5rem; font-weight: 800; margin-bottom: 1rem; }
+    .blog-hero p { font-size: 1.2rem; max-width: 600px; margin: 0 auto; opacity: 0.9; }
+    
+    
+    
+    /* ===== MODAL ===== */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(8px);
+      overflow-y: auto;
+      padding: 2rem;
+    }
+    .modal.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      background: white;
+      max-width: 800px;
+      width: 100%;
+      border-radius: 2rem;
+      padding: 2.5rem;
+      position: relative;
+      animation: modalFade 0.3s ease;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    @keyframes modalFade {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      font-size: 2rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #4b5563;
+      transition: 0.2s;
+      z-index: 10;
+    }
+    .modal-close:hover { color: #fb7e04; }
+    .modal-content img {
+      width: 100%;
+      max-height: 350px;
+      object-fit: cover;
+      border-radius: 1rem;
+      margin: 1rem 0;
+    }
+    .modal-content .blog-category {
+      margin-top: 0.5rem;
+    }
+    .modal-content h2 {
+      font-size: 2rem;
+      margin: 0.5rem 0 1rem;
+      color: #0a1c2f;
+    }
+    .modal-content .article-content {
+      color: #2d3a5e;
+      line-height: 1.9;
+      font-size: 1.05rem;
+    }
+    .modal-content .article-meta {
+      color: #7a94b0;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+    }
+    
+    /* ===== FOOTER ===== */
+    footer {
+      background: #073872;
+      color: #cbd5e6;
+      padding: 3rem 0 1.5rem;
+      margin-top: 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1.5fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 2rem;
+    }
+    .footer-col h4 {
+      color: white;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+    .footer-col p, .footer-col a {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      display: block;
+      margin: 6px 0;
+      transition: 0.2s;
+      line-height: 1.6;
+    }
+    .footer-col a:hover {
+      color: #fb7e04;
+    }
+    .footer-col .about-text {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.7;
+      margin-top: 0.5rem;
+    }
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.8rem;
+    }
+    .footer-social a {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #cbd5e6;
+      transition: 0.3s;
+      text-decoration: none;
+      font-size: 1.1rem;
+    }
+    .footer-social a:hover {
+      background: #fb7e04;
+      color: white;
+      transform: translateY(-3px);
+    }
+    .footer-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.7);
+    }
+    .footer-contact-item i {
+      color: #fb7e04;
+      width: 18px;
+      font-size: 0.9rem;
+    }
+    .footer-contact-item a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .footer-contact-item a:hover {
+      color: #fb7e04;
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 1.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+    }
+    
+    @media (max-width: 850px) {
+      .nav-links { display: none; width: 100%; flex-direction: column; background: #073872; padding: 1rem; border-radius: 1.5rem; margin-top: 1rem; text-align: center; }
+      .nav-links.active { display: flex; }
+      .menu-toggle { display: block; }
+      .nav-right { flex-direction: column; gap: 1rem; width: 100%; }
+      .blog-hero h1 { font-size: 2.2rem; }
+      .blog-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .contact-info-wrapper { grid-template-columns: 1fr; gap: 2rem; }
+      .contact-info-card .form-row { grid-template-columns: 1fr; }
+      .contact-info-card { padding: 1.5rem; }
+      .contact-info-text h2 { font-size: 2rem; }
+      .modal-content { padding: 1.5rem; }
+      .captcha-container .g-recaptcha {
+        transform: scale(0.85);
+      }
+    }
+    @media (max-width: 500px) {
+      .captcha-container .g-recaptcha {
+        transform: scale(0.75);
+      }
+    }
+    /* ===== BLOG SECTION - COMING SOON ===== */
+.blog-section { 
+  padding: 80px 0; 
+  background: #f8faff; 
+  position: relative;
+  overflow: hidden;
+}
+
+
+
+/* ===== CONTENU PRINCIPAL ===== */
+.coming-soon-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px 60px;
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* ===== ICÔNE AVEC ANNEAUX ===== */
+.icon-ring {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin-bottom: 2rem;
+}
+.icon-ring .ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 3px solid transparent;
+  border-top-color: #fb7e04;
+  border-radius: 50%;
+  animation: spinRing 8s linear infinite;
+}
+.icon-ring .ring:nth-child(2) {
+  width: 85%;
+  height: 85%;
+  top: 7.5%;
+  left: 7.5%;
+  border-top-color: #073872;
+  animation-duration: 6s;
+  animation-direction: reverse;
+}
+.icon-ring .ring:nth-child(3) {
+  width: 70%;
+  height: 70%;
+  top: 15%;
+  left: 15%;
+  border-top-color: #ffa940;
+  animation-duration: 4s;
+}
+@keyframes spinRing {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.icon-ring .center-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 3.2rem;
+  color: #fb7e04;
+  background: white;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 32px rgba(251, 126, 4, 0.15);
+}
+
+/* ===== TITRE ===== */
+.main-title {
+  font-size: 3.2rem;
+  font-weight: 800;
+  color: #0a1c2f;
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+.main-title .highlight {
+  color: #fb7e04;
+  position: relative;
+}
+.main-title .highlight::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: rgba(251, 126, 4, 0.2);
+  border-radius: 10px;
+}
+
+/* ===== SOUS-TITRE ===== */
+.sub-headline {
+  font-size: 1.3rem;
+  color: #4b5563;
+  margin-bottom: 0.5rem;
+  font-weight: 400;
+}
+.sub-headline strong {
+  color: #073872;
+  font-weight: 600;
+}
+
+/* ===== DESCRIPTION ===== */
+.description-text {
+  font-size: 1.05rem;
+  color: #6b7a93;
+  max-width: 600px;
+  margin: 0.5rem auto 1.5rem;
+  line-height: 1.9;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 850px) {
+  .main-title { 
+    font-size: 2.2rem; 
+  }
+  .floating-badge { 
+    display: none; 
+  }
+  .icon-ring { 
+    width: 100px; 
+    height: 100px; 
+  }
+  .icon-ring .center-icon { 
+    width: 60px; 
+    height: 60px; 
+    font-size: 2.2rem; 
+  }
+  .sub-headline {
+    font-size: 1.1rem;
+  }
+  .description-text {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .main-title { 
+    font-size: 1.8rem; 
+  }
+  .blog-section {
+    padding: 50px 0;
+  }
+  .coming-soon-container {
+    padding: 20px 10px 40px;
+  }
+  .icon-ring { 
+    width: 80px; 
+    height: 80px; 
+    margin-bottom: 1.5rem;
+  }
+  .icon-ring .center-icon { 
+    width: 50px; 
+    height: 50px; 
+    font-size: 1.8rem; 
+  }
+  .sub-headline {
+    font-size: 1rem;
+  }
+  .description-text {
+    font-size: 0.9rem;
+  }
+}
+  </style>
+  <script src="../js/load-content.js" defer></script>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="container">
+    <a href="accueil f.html" class="logo">
+      <div class="logo-icon">
+        <img src="../photo/logo.png" alt="ACSsfax Logo">
+      </div>
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="accueil f.html" data-key="nav-home">Accueil</a></li>
+        <li><a href="a propos finale.html" data-key="nav-about">À propos</a></li>
+        <li><a href="service finale.html" data-key="nav-services">Services</a></li>
+        <li><a href="blog f.html" class="active" data-key="nav-blog">Blog & Actualités</a></li>
+        <li><a href="contact finale!.html" data-key="nav-contact">Contact</a></li>
+      </ul>
+      <div class="lang-switcher">
+        <button class="active" data-lang="fr" onclick="switchLanguage('fr')">FR</button>
+        <button data-lang="en" onclick="switchLanguage('en')">EN</button>
+        <button data-lang="ar" onclick="switchLanguage('ar')">AR</button>
+      </div>
+    </div>
+    <button class="menu-toggle" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- ===== HERO BLOG ===== -->
+<section class="blog-hero">
+  <div class="container">
+    <h1 data-key="blog-hero-title">Blog & Actualités</h1>
+    <p data-key="blog-hero-sub">Découvrez nos derniers articles, nouveautés et conseils pour optimiser votre infrastructure IT</p>
+  </div>
+</section>
+
+<!-- ===== BLOG SECTION - COMING SOON ===== -->
+<section class="blog-section">
+  <div class="container">
+
+    
+
+    <div class="coming-soon-container">
+
+      <!-- Icône avec anneaux -->
+      <div class="icon-ring">
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="center-icon">
+          <i class="fas fa-pen-fancy"></i>
+        </div>
+      </div>
+
+      <!-- Titre -->
+      <h2 class="main-title">
+        Notre blog <span class="highlight">arrive bientôt</span>
+      </h2>
+
+      <!-- Sous-titre -->
+      <p class="sub-headline">
+        <strong>Nous préparons des articles exclusifs pour vous</strong>
+      </p>
+
+      <!-- Description -->
+      <p class="description-text">
+        Notre équipe travaille actuellement sur des contenus de qualité pour vous aider à mieux comprendre les enjeux IT et à optimiser votre infrastructure. <br><br>Revenez bientôt pour découvrir nos articles !
+      </p>
+
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION CONTACT/INFO avec reCAPTCHA ===== -->
+<section class="contact-info-section" id="contact-info">
+  <div class="container">
+    <div class="contact-info-wrapper">
+      <div class="contact-info-text">
+        <h2 data-key="contact-title">Focus on your business, <br><span>let IT for us!</span></h2>
+        <p class="sub-text" data-key="contact-sub">Confiez votre infrastructure IT à nos experts et concentrez-vous sur votre cœur de métier.</p>
+      </div>
+      <div class="contact-info-card">
+        <form id="contactInfoForm">
+          <div class="form-row">
+            <div class="form-group">
+              <input type="text" placeholder="Prénom *" required data-key-placeholder="form-firstname">
+            </div>
+            <div class="form-group">
+              <input type="text" placeholder="Nom *" required data-key-placeholder="form-lastname">
+            </div>
+          </div>
+          <div class="form-group">
+            <input type="text" placeholder="Société *" required data-key-placeholder="form-company">
+          </div>
+          <div class="form-group">
+            <input type="email" placeholder="E-mail *" required data-key-placeholder="form-email">
+          </div>
+          <div class="form-group">
+            <input type="tel" placeholder="Téléphone *" required data-key-placeholder="form-phone">
+          </div>
+          <div class="form-group">
+            <textarea placeholder="Votre message..." data-key-placeholder="form-message"></textarea>
+          </div>
+
+          <!-- ===== reCAPTCHA ===== -->
+          <div class="captcha-container">
+            <div class="g-recaptcha" data-sitekey="6LeMeCgtAAAAAAOBelVaspkNvnGftmJD69PUvtYz" data-callback="onCaptchaSuccess" data-expired-callback="onCaptchaExpired"></div>
+          </div>
+
+          <button type="submit" class="btn-submit-info" id="submitBtn" data-key="form-submit" disabled>
+            <i class="fas fa-paper-plane"></i> <span data-key="form-submit">Envoyer</span>
+          </button>
+          <p class="form-feedback-info" id="formFeedbackInfo"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 0.8rem;">
+          <div class="logo-icon" style="width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: white; border: 2px solid rgba(255,255,255,0.2); box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+            <img src="../photo/logo.png" alt="ACSsfax Logo" style="width:100%;height:100%;object-fit:contain; padding:4px;">
+          </div>
+          <div><strong style="color: white; font-size: 1.1rem;">ACSsfax</strong><br><span style="font-size: 0.7rem; color: rgba(255,255,255,0.6);">Advanced Computer Solutions</span></div>
+        </div>
+        <p class="about-text" data-key="footer-about">ACS Sfax est une société de services informatiques offrant un interlocuteur unique pour tous les besoins en informatique, bureautique et communication, incluant conseils, acquisitions et suivi.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-key="footer-services">Services</h4>
+        <a href="service finale.html#infra" data-key="footer-service1">Infrastructure & sécurité</a>
+        <a href="service finale.html#infogerance" data-key="footer-service2">Infogérance & Support</a>
+        <a href="service finale.html#erp" data-key="footer-service3">PGI / ERP</a>
+        <a href="service finale.html#telephonie" data-key="footer-service4">Téléphonie IP</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-key="footer-contact">Contact</h4>
+        <div class="footer-contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <span data-key="address">Route Teniour Km 3, Rue Taoufik El Hakim, Béchir Tlili 3023</span>
+        
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-phone"></i>
+          <span>
+            <a href="tel:+21650541414">+216 50 541 414</a> 
+            <a href="tel:+21674214552">+216 74 214 552</a>
+          </span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-envelope"></i>
+          <a href="mailto:contact@acssfax.com">contact@acssfax.com</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-key="footer-links">Liens</h4>
+        <a href="accueil f.html" data-key="footer-link-home">Accueil</a>
+        <a href="a propos finale.html" data-key="footer-link-about">À propos</a>
+        <a href="service finale.html" data-key="footer-link-services">Services</a>
+        <a href="blog f.html" data-key="footer-link-blog">Blog & Actualités</a>
+        <a href="contact finale!.html" data-key="footer-link-contact">Contact</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 ACSsfax - Advanced Computer Solutions, Sfax, Tunisie</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('mobileMenuBtn');
+  const navLinksEl = document.getElementById('navLinks');
+  if(menuBtn) menuBtn.onclick = () => navLinksEl.classList.toggle('active');
+
+  // Filter click handlers
+  document.querySelectorAll('.blog-filters button').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.blog-filters button').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      if (typeof renderDynamicElements === 'function') {
+        renderDynamicElements();
+      }
+    });
+  });
+
+  const modal = document.getElementById('articleModal');
+  const modalClose = document.getElementById('modalClose');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalCategory = document.getElementById('modalCategory');
+  const modalImage = document.getElementById('modalImage');
+  const modalContent = document.getElementById('modalContent');
+
+  window.openModal = function(id) {
+    const article = window.blogArticles ? window.blogArticles.find(a => a.id === id) : null;
+    if(!article) return;
+
+    modalTitle.textContent = article.title;
+    modalCategory.textContent = article.category === 'nouveaute' ? (currentLang === 'fr' ? 'Nouveauté' : currentLang === 'en' ? 'News' : 'جديد') : (currentLang === 'fr' ? 'Conseil' : currentLang === 'en' ? 'Tip' : 'نصيحة');
+    modalCategory.className = 'blog-category ' + article.category;
+    modalImage.src = article.image;
+    modalImage.alt = article.title;
+    modalContent.innerHTML = article.content.replace(/\n/g, '<br>');
+
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  modalClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e) {
+    if(e.target === this) closeModal();
+  });
+  document.addEventListener('keydown', function(e) {
+    if(e.key === 'Escape') closeModal();
+  });
+
+  // ===== GESTION reCAPTCHA =====
+  let captchaVerified = false;
+  const submitBtn = document.getElementById('submitBtn');
+  const feedbackEl = document.getElementById('formFeedbackInfo');
+
+  window.onCaptchaSuccess = function() {
+    captchaVerified = true;
+    submitBtn.disabled = false;
+    feedbackEl.textContent = '';
+    feedbackEl.className = 'form-feedback-info';
+  };
+
+  window.onCaptchaExpired = function() {
+    captchaVerified = false;
+    submitBtn.disabled = true;
+    const msg = currentLang === 'fr' ? '⚠️ Veuillez valider le captcha' : 
+                currentLang === 'en' ? '⚠️ Please validate the captcha' : 
+                '⚠️ يرجى التحقق من الكابتشا';
+    feedbackEl.textContent = msg;
+    feedbackEl.className = 'form-feedback-info error';
+  };
+
+  document.getElementById('contactInfoForm')?.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    if (!captchaVerified) {
+      const msg = currentLang === 'fr' ? '⚠️ Veuillez cocher "Je ne suis pas un robot"' : 
+                  currentLang === 'en' ? '⚠️ Please check "I\'m not a robot"' : 
+                  '⚠️ يرجى تحديد "أنا لست روبوتاً"';
+      feedbackEl.textContent = msg;
+      feedbackEl.className = 'form-feedback-info error';
+      return;
+    }
+
+    const msg = currentLang === 'fr' ? '✅ Message envoyé ! Un expert vous contactera sous 24h.' : 
+                currentLang === 'en' ? '✅ Message sent! An expert will contact you within 24h.' : 
+                '✅ تم إرسال الرسالة! سيتصل بك خبير خلال 24 ساعة.';
+    feedbackEl.textContent = msg;
+    feedbackEl.className = 'form-feedback-info';
+    this.reset();
+    grecaptcha.reset();
+    submitBtn.disabled = true;
+    captchaVerified = false;
+  });
+  </script>
+</body>
+</html>

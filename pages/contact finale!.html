@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ACSsfax | Contactez nos experts IT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google reCAPTCHA -->
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #fff; color: #0a1c2f; line-height: 1.5; overflow-x: hidden; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+    
+    :root { 
+      --accent-orange: #fb7e04; 
+      --accent-orange-dark: #e06e00;
+      --navbar-color: #073872;
+    }
+    
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: #073872;
+      z-index: 1100;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .navbar .container { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      border: 2px solid rgba(255,255,255,0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .logo-icon:hover {
+      transform: scale(1.04);
+      box-shadow: 0 6px 18px rgba(251, 126, 4, 0.3);
+      border-color: #fb7e04;
+    }
+    .logo-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 2rem; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { text-decoration: none; font-weight: 500; color: rgba(255,255,255,0.8); transition: 0.2s; font-size: 0.95rem; }
+    .nav-links a:hover, .nav-links a.active { color: #fb7e04; }
+
+    .lang-switcher {
+      display: flex;
+      gap: 4px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 30px;
+      padding: 4px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .lang-switcher button {
+      background: transparent;
+      border: none;
+      color: rgba(255,255,255,0.6);
+      font-weight: 600;
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-family: 'Inter', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .lang-switcher button.active {
+      background: #fb7e04;
+      color: white;
+    }
+    .lang-switcher button:hover:not(.active) {
+      color: white;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .menu-toggle { display: none; font-size: 1.6rem; background: none; border: none; cursor: pointer; color: #fff; }
+    
+    /* ===== HERO ===== */
+    .contact-hero {
+      position: relative;
+      min-height: 55vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(7,56,114,0.88) 0%, rgba(7,56,114,0.82) 50%, rgba(7,56,114,0.75) 100%);
+      overflow: hidden;
+      padding-top: 80px;
+    }
+    .contact-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('../photo/Capture d\'écran 2026-06-18 111725.png');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.30;
+      animation: slowZoom 20s ease-in-out infinite alternate;
+    }
+    @keyframes slowZoom { 0% { transform: scale(1); } 100% { transform: scale(1.1); } }
+    .contact-hero .container { position: relative; z-index: 2; text-align: center; color: white; }
+    .contact-hero h1 { font-size: 3.5rem; font-weight: 800; margin-bottom: 1rem; animation: fadeInUp 0.8s ease; }
+    .contact-hero p { font-size: 1.2rem; max-width: 600px; margin: 0 auto; opacity: 0.9; animation: fadeInUp 0.8s ease 0.2s both; }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    
+    /* ===== CONTACT MAIN ===== */
+    .contact-main { padding: 80px 0; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .form-card, .info-card { background: #fff; border-radius: 2rem; padding: 2.5rem; box-shadow: 0 20px 40px rgba(0,0,0,0.05); border: 1px solid #eef2ff; }
+    .form-card h3 { font-size: 1.5rem; margin-bottom: 0.3rem; }
+    .form-card .sub { color: #4b5563; margin-bottom: 1.5rem; }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { font-weight: 600; font-size: 0.9rem; display: block; margin-bottom: 0.3rem; color: #2d3a5e; }
+    .form-group label .required { color: #e06e00; }
+    input, select, textarea { width: 100%; padding: 14px 18px; border-radius: 12px; border: 1px solid #cfdfed; font-family: inherit; font-size: 1rem; transition: 0.2s; background: #fafcff; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #fb7e04; box-shadow: 0 0 0 3px rgba(251, 126, 4, 0.1); background: white; }
+    textarea { resize: vertical; min-height: 100px; }
+    
+    .btn-submit { background: #fb7e04; border: none; padding: 14px 32px; border-radius: 40px; color: white; font-weight: 700; cursor: pointer; font-size: 1rem; transition: 0.2s; width: 100%; }
+    .btn-submit:hover { background: #e06e00; transform: translateY(-2px); }
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .info-card h3 { font-size: 1.5rem; margin-bottom: 1.5rem; color: #0f2b6d; }
+    .info-line { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem; }
+    .info-line i { width: 1.8rem; color: #fb7e04; font-size: 1.1rem; text-align: center; }
+    .info-line .content { color: #2d3a5e; }
+    .info-line .content a { color: #2d3a5e; text-decoration: none; transition: 0.2s; }
+    .info-line .content a:hover { color: #fb7e04; }
+    
+    .social-links { display: flex; gap: 1rem; margin-top: 1.5rem; }
+    .social-links a { background: #eef2ff; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fb7e04; font-size: 1.2rem; transition: 0.3s; text-decoration: none; }
+    .social-links a:hover { background: #fb7e04; color: white; transform: translateY(-3px); }
+    
+    .map-container {
+      margin-top: 1.5rem;
+      width: 100%;
+      border-radius: 1rem;
+      overflow: hidden;
+      height: 650px;
+    }
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    
+    /* ===== reCAPTCHA Container ===== */
+    .captcha-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+      padding: 0.5rem;
+      background: #fafcff;
+      border: 1px solid #cfdfed;
+      border-radius: 12px;
+      transition: 0.2s;
+      min-height: 78px;
+      align-items: center;
+    }
+    .captcha-container:hover {
+      border-color: #fb7e04;
+    }
+    .captcha-container .g-recaptcha {
+      transform: scale(0.95);
+      transform-origin: center;
+    }
+    
+    .form-feedback {
+      margin-top: 1rem;
+      text-align: center;
+      color: #fb7e04;
+    }
+    .form-feedback.error {
+      color: #dc3545;
+    }
+    
+    /* ===== FOOTER ===== */
+    footer {
+      background: #073872;
+      color: #cbd5e6;
+      padding: 3rem 0 1.5rem;
+      margin-top: 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1.5fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 2rem;
+    }
+    .footer-col h4 {
+      color: white;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+    .footer-col p, .footer-col a {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      display: block;
+      margin: 6px 0;
+      transition: 0.2s;
+      line-height: 1.6;
+    }
+    .footer-col a:hover {
+      color: #fb7e04;
+    }
+    .footer-col .about-text {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.7;
+      margin-top: 0.5rem;
+    }
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.8rem;
+    }
+    .footer-social a {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #cbd5e6;
+      transition: 0.3s;
+      text-decoration: none;
+      font-size: 1.1rem;
+    }
+    .footer-social a:hover {
+      background: #fb7e04;
+      color: white;
+      transform: translateY(-3px);
+    }
+    .footer-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.7);
+    }
+    .footer-contact-item i {
+      color: #fb7e04;
+      width: 18px;
+      font-size: 0.9rem;
+    }
+    .footer-contact-item a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .footer-contact-item a:hover {
+      color: #fb7e04;
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 1.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+    }
+    
+    @media (max-width: 850px) {
+      .nav-links { display: none; width: 100%; flex-direction: column; background: #073872; padding: 1rem; border-radius: 1.5rem; margin-top: 1rem; text-align: center; }
+      .nav-links.active { display: flex; }
+      .menu-toggle { display: block; }
+      .nav-right { flex-direction: column; gap: 1rem; width: 100%; }
+      .contact-hero h1 { font-size: 2.2rem; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .captcha-container { padding: 0.8rem; }
+      .captcha-container .g-recaptcha {
+        transform: scale(0.85);
+      }
+    }
+    @media (max-width: 500px) {
+      .captcha-container .g-recaptcha {
+        transform: scale(0.75);
+      }
+    }
+  </style>
+  <script src="../js/load-content.js" defer></script>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="container">
+    <a href="accueil f.html" class="logo">
+      <div class="logo-icon">
+        <img src="../photo/logo.png" alt="ACSsfax Logo">
+      </div>
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="accueil f.html" data-key="nav-home">Accueil</a></li>
+        <li><a href="a propos finale.html" data-key="nav-about">À propos</a></li>
+        <li><a href="service finale.html" data-key="nav-services">Services</a></li>
+        <li><a href="blog f.html" data-key="nav-blog">Blog & Actualités</a></li>
+        <li><a href="contact finale!.html" class="active" data-key="nav-contact">Contact</a></li>
+      </ul>
+      <div class="lang-switcher">
+        <button class="active" data-lang="fr" onclick="switchLanguage('fr')">FR</button>
+        <button data-lang="en" onclick="switchLanguage('en')">EN</button>
+        <button data-lang="ar" onclick="switchLanguage('ar')">AR</button>
+      </div>
+    </div>
+    <button class="menu-toggle" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="contact-hero">
+  <div class="container">
+    <h1 data-key="hero-title">Parlons de votre projet IT</h1>
+    <p data-key="hero-sub">Une question technique ? Un besoin d'infogérance ? Nous sommes à votre écoute.</p>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact-main">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="form-card">
+        <h3 data-key="form-title">Envoyez-nous un message</h3>
+        <p class="sub" data-key="form-sub">Réponse sous 24h ouvrées</p>
+        <form id="contactForm">
+          <div class="form-group">
+            <label data-key="label-firstname">Prénom <span class="required">*</span></label>
+            <input type="text" placeholder="Votre prénom" required data-key-placeholder="placeholder-firstname">
+          </div>
+          <div class="form-group">
+            <label data-key="label-lastname">Nom <span class="required">*</span></label>
+            <input type="text" placeholder="Votre nom" required data-key-placeholder="placeholder-lastname">
+          </div>
+          <div class="form-group">
+            <label data-key="label-company">Société</label>
+            <input type="text" placeholder="Nom de votre société" data-key-placeholder="placeholder-company">
+          </div>
+          <div class="form-group">
+            <label data-key="label-email">Email professionnel <span class="required">*</span></label>
+            <input type="email" placeholder="votre@email.com" required data-key-placeholder="placeholder-email">
+          </div>
+          <div class="form-group">
+            <label data-key="label-phone">Téléphone <span class="required">*</span></label>
+            <input type="tel" placeholder="+216 XX XXX XXX" required data-key-placeholder="placeholder-phone">
+          </div>
+          <div class="form-group">
+            <label data-key="label-interest">Je suis intéressé par... <span class="required">*</span></label>
+            <select required>
+              <option value="" data-key="option-default">Sélectionnez un service</option>
+              <option data-key="option-infogerance">Infogérance & Support</option>
+              <option data-key="option-infrastructure">Infrastructure & Sécurité</option>
+              <option data-key="option-erp">PGI & ERP</option>
+              <option data-key="option-telephonie">Téléphonie IP</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label data-key="label-message">Votre message</label>
+            <textarea placeholder="Décrivez votre projet ou votre besoin..." data-key-placeholder="placeholder-message"></textarea>
+          </div>
+          
+          <!-- ===== reCAPTCHA ===== -->
+          <div class="captcha-container">
+            <div class="g-recaptcha" data-sitekey="6LeMeCgtAAAAAAOBelVaspkNvnGftmJD69PUvtYz" data-callback="onCaptchaSuccess" data-expired-callback="onCaptchaExpired"></div>
+          </div>
+          
+          <button type="submit" class="btn-submit" id="submitBtn" disabled>
+            <i class="fas fa-paper-plane"></i> <span data-key="btn-submit">Envoyer la demande</span>
+          </button>
+          <p id="formFeedback" class="form-feedback"></p>
+        </form>
+      </div>
+      
+      <div class="info-card">
+        <h3 data-key="info-title">Nos coordonnées</h3>
+        
+        <div class="info-line">
+          <i class="fas fa-map-marker-alt"></i>
+          <span data-key="address">Route Teniour Km 3, Rue Taoufik El Hakim, Béchir Tlili 3023</span>
+        </div>
+        
+        <div class="info-line">
+          <i class="fas fa-phone-alt"></i>
+          <span class="content">
+            <a href="tel:+21650541414">+216 50 541 414</a> / 
+            <a href="tel:+21674214551">+216 74 214 551</a>
+          </span>
+        </div>
+        
+        <div class="info-line">
+          <i class="fas fa-envelope"></i>
+          <span class="content">
+            <a href="mailto:contact@acssfax.com">contact@acssfax.com</a>
+          </span>
+        </div>
+        
+        <div class="info-line">
+          <i class="fas fa-clock"></i>
+          <span class="content">
+            <strong data-key="hours-mon-fri">Lun-Ven :</strong> 09h00 - 18h00<br>
+            <strong data-key="hours-sat">Samedi :</strong> 08h30 - 14h00
+          </span>
+        </div>
+        
+        <div class="social-links">
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        
+        <div class="map-container">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3229.4515985179964!2d10.7514198!3d34.7587623!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1301d3cf0f1e5d91%3A0xa79bfd93f2458960!2sACS%2C%20Advanced%20Computer%20Solution%20-%20ACS%20SFAX!5e0!3m2!1sfr!2stn!4v1700000000000!5m2!1sfr!2stn" 
+            allowfullscreen 
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 0.8rem;">
+          <div class="logo-icon" style="width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: white; border: 2px solid rgba(255,255,255,0.2); box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+            <img src="../photo/logo.png" alt="ACSsfax Logo" style="width:100%;height:100%;object-fit:contain; padding:4px;">
+          </div>
+          <div><strong style="color: white; font-size: 1.1rem;">ACSsfax</strong><br><span style="font-size: 0.7rem; color: rgba(255,255,255,0.6);">Advanced Computer Solutions</span></div>
+        </div>
+        <p class="about-text" data-key="footer-about">ACS Sfax est une société de services informatiques offrant un interlocuteur unique pour tous les besoins en informatique, bureautique et communication, incluant conseils, acquisitions et suivi.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-key="footer-services">Services</h4>
+        <a href="service finale.html#infra" data-key="footer-service1">Infrastructure & sécurité</a>
+        <a href="service finale.html#infogerance" data-key="footer-service2">Infogérance & Support</a>
+        <a href="service finale.html#erp" data-key="footer-service3">PGI / ERP</a>
+        <a href="service finale.html#telephonie" data-key="footer-service4">Téléphonie IP</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-key="footer-contact">Contact</h4>
+        <div class="footer-contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <span data-key="address">Route Teniour Km 3, Rue Taoufik El Hakim, Béchir Tlili 3023</span>
+        
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-phone"></i>
+          <span>
+            <a href="tel:+21650541414">+216 50 541 414</a> 
+            <a href="tel:+21674214552">+216 74 214 552</a>
+          </span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-envelope"></i>
+          <a href="mailto:contact@acssfax.com">contact@acssfax.com</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-key="footer-links">Liens</h4>
+        <a href="accueil f.html" data-key="footer-link-home">Accueil</a>
+        <a href="a propos finale.html" data-key="footer-link-about">À propos</a>
+        <a href="service finale.html" data-key="footer-link-services">Services</a>
+        <a href="blog f.html" data-key="footer-link-blog">Blog & Actualités</a>
+        <a href="contact finale!.html" data-key="footer-link-contact">Contact</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 ACSsfax - Advanced Computer Solutions, Sfax, Tunisie</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('mobileMenuBtn');
+  const navLinksEl = document.getElementById('navLinks');
+  if(menuBtn) menuBtn.onclick = () => navLinksEl.classList.toggle('active');
+
+  // ===== GESTION reCAPTCHA =====
+  let captchaVerified = false;
+  const submitBtn = document.getElementById('submitBtn');
+  const feedbackEl = document.getElementById('formFeedback');
+
+  window.onCaptchaSuccess = function() {
+    captchaVerified = true;
+    submitBtn.disabled = false;
+    feedbackEl.textContent = '';
+    feedbackEl.className = 'form-feedback';
+  };
+
+  window.onCaptchaExpired = function() {
+    captchaVerified = false;
+    submitBtn.disabled = true;
+    const msg = currentLang === 'fr' ? '⚠️ Veuillez valider le captcha' : 
+                currentLang === 'en' ? '⚠️ Please validate the captcha' : 
+                '⚠️ يرجى التحقق من الكابتشا';
+    feedbackEl.textContent = msg;
+    feedbackEl.className = 'form-feedback error';
+  };
+
+  document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    if (!captchaVerified) {
+      const msg = currentLang === 'fr' ? '⚠️ Veuillez cocher "Je ne suis pas un robot"' : 
+                  currentLang === 'en' ? '⚠️ Please check "I\'m not a robot"' : 
+                  '⚠️ يرجى تحديد "أنا لست روبوتاً"';
+      feedbackEl.textContent = msg;
+      feedbackEl.className = 'form-feedback error';
+      return;
+    }
+
+    const msg = currentLang === 'fr' ? '✅ Message envoyé ! Un expert vous contactera sous 24h.' : 
+                currentLang === 'en' ? '✅ Message sent! An expert will contact you within 24h.' : 
+                '✅ تم إرسال الرسالة! سيتصل بك خبير خلال 24 ساعة.';
+    feedbackEl.textContent = msg;
+    feedbackEl.className = 'form-feedback';
+    this.reset();
+    grecaptcha.reset();
+    submitBtn.disabled = true;
+    captchaVerified = false;
+  });
+  </script>
+</body> 
+</html>

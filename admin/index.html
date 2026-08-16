@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration ACSsfax</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #0a1c2f; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+    
+    /* Header */
+    .admin-header { background: #073872; color: white; padding: 20px 0; margin-bottom: 30px; }
+    .admin-header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+    .admin-header h1 { font-size: 1.8rem; }
+    .admin-header h1 span { color: #fb7e04; }
+    .admin-header .badge { background: #fb7e04; color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; }
+    
+    /* Stats */
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 30px; }
+    .stat-card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .stat-card .number { font-size: 2.5rem; font-weight: 800; color: #fb7e04; }
+    .stat-card .label { font-size: 0.9rem; color: #6b7a8f; margin-top: 5px; }
+    
+    /* Lang tabs */
+    .lang-tabs { display: flex; gap: 5px; margin-bottom: 20px; flex-wrap: wrap; }
+    .lang-tabs button { padding: 10px 25px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.3s; background: #e9ecef; }
+    .lang-tabs button:hover { background: #dde1e6; }
+    .lang-tabs button.active { background: #073872; color: white; }
+    .lang-tabs button .flag { margin-right: 8px; }
+    
+    /* Content tabs */
+    .content-tabs { display: flex; gap: 5px; margin-bottom: 20px; flex-wrap: wrap; }
+    .content-tabs button { padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.3s; background: #e9ecef; }
+    .content-tabs button:hover { background: #dde1e6; }
+    .content-tabs button.active { background: #fb7e04; color: white; }
+    
+    /* Panels */
+    .panel { background: white; border-radius: 12px; padding: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: none; }
+    .panel.active { display: block; }
+    .panel h2 { font-size: 1.3rem; margin-bottom: 20px; color: #073872; border-bottom: 2px solid #fb7e04; padding-bottom: 10px; }
+    
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.9rem; color: #333; }
+    .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 10px 15px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; font-size: 0.95rem; }
+    .form-group textarea { min-height: 80px; resize: vertical; }
+    .form-group input:focus, .form-group textarea:focus { outline: none; border-color: #fb7e04; box-shadow: 0 0 0 3px rgba(251,126,4,0.1); }
+    
+    .btn { padding: 10px 25px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.3s; }
+    .btn-primary { background: #fb7e04; color: white; }
+    .btn-primary:hover { background: #e06e00; }
+    .btn-success { background: #27ae60; color: white; }
+    .btn-success:hover { background: #1e8449; }
+    .btn-danger { background: #e74c3c; color: white; }
+    .btn-danger:hover { background: #c0392b; }
+    .btn-secondary { background: #6b7a8f; color: white; }
+    .btn-secondary:hover { background: #5a6a7f; }
+    
+    .item-list { margin-top: 15px; }
+    .item-card { background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #fb7e04; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .item-card .item-info { flex: 1; }
+    .item-card .item-info strong { display: block; }
+    .item-card .item-actions { display: flex; gap: 8px; }
+    .item-card .item-actions button { padding: 5px 12px; border: none; border-radius: 5px; cursor: pointer; font-size: 0.8rem; font-weight: 600; }
+    
+    .message { padding: 15px 20px; border-radius: 8px; margin-bottom: 15px; display: none; }
+    .message.success { background: #d4edda; color: #155724; display: block; border: 1px solid #c3e6cb; }
+    .message.error { background: #f8d7da; color: #721c24; display: block; border: 1px solid #f5c6cb; }
+    
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    
+    @media (max-width: 768px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .row-2 { grid-template-columns: 1fr; }
+      .admin-header h1 { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="admin-header">
+  <div class="container">
+    <h1>⚙️ <span>ACS</span>sfax Administration</h1>
+    <div>
+      <span class="badge"><i class="fas fa-check-circle"></i> Contenu dynamique</span>
+      <span class="badge" style="background:#27ae60; margin-left:10px;"><i class="fas fa-sync"></i> Mise à jour instantanée</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <!-- Message -->
+  <div class="message" id="message"></div>
+  
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="number" id="stat-services">0</div>
+      <div class="label">Services</div>
+    </div>
+    <div class="stat-card">
+      <div class="number" id="stat-blog">0</div>
+      <div class="label">Articles</div>
+    </div>
+    <div class="stat-card">
+      <div class="number" id="stat-partners">0</div>
+      <div class="label">Partenaires</div>
+    </div>
+    <div class="stat-card">
+      <div class="number" id="stat-lang">3</div>
+      <div class="label">Langues</div>
+    </div>
+  </div>
+  
+  <!-- Langues -->
+  <div class="lang-tabs">
+    <button class="active" data-lang="fr" onclick="switchAdminLang('fr')"><span class="flag">🇫🇷</span> Français</button>
+    <button data-lang="en" onclick="switchAdminLang('en')"><span class="flag">🇬🇧</span> English</button>
+    <button data-lang="ar" onclick="switchAdminLang('ar')"><span class="flag">🇸🇦</span> العربية</button>
+  </div>
+  
+  <!-- Onglets de contenu -->
+  <div class="content-tabs">
+    <button class="active" data-tab="accueil" onclick="switchTab('accueil')">📄 Accueil</button>
+    <button data-tab="apropos" onclick="switchTab('apropos')">ℹ️ À propos</button>
+    <button data-tab="services" onclick="switchTab('services')">🛠️ Services</button>
+    <button data-tab="blog" onclick="switchTab('blog')">📝 Blog</button>
+    <button data-tab="contact" onclick="switchTab('contact')">📞 Contact</button>
+  </div>
+  
+  <!-- PANEL ACCUEIL -->
+  <div class="panel active" id="panel-accueil">
+    <h2>📄 Contenu de la page d'accueil</h2>
+    <div class="form-group">
+      <label>Titre principal</label>
+      <input type="text" id="hero-title" placeholder="Titre principal">
+    </div>
+    <div class="form-group">
+      <label>Sous-titre</label>
+      <textarea id="hero-sub" placeholder="Sous-titre"></textarea>
+    </div>
+    <div class="form-group">
+      <label>Titre de la vidéo</label>
+      <input type="text" id="video-title" placeholder="Pourquoi ACS ?">
+    </div>
+    <div class="form-group">
+      <label>URL de la vidéo YouTube</label>
+      <input type="text" id="video-url" placeholder="https://www.youtube.com/embed/...">
+    </div>
+
+    <h3 style="margin:25px 0 10px; border-top:1px solid #eee; padding-top:20px;">🤝 Partenaires</h3>
+    <div id="partners-list" class="item-list"></div>
+    <button class="btn btn-success" onclick="addPartner()"><i class="fas fa-plus"></i> Ajouter un partenaire</button>
+    <br><br>
+
+    <button class="btn btn-primary" onclick="saveContent()"><i class="fas fa-save"></i> Enregistrer</button>
+  </div>
+
+  <!-- PANEL À PROPOS -->
+  <div class="panel" id="panel-apropos">
+    <h2>ℹ️ Page À propos</h2>
+    <div class="form-group">
+      <label>Titre principal (hero)</label>
+      <input type="text" id="apropos-hero-title">
+    </div>
+    <div class="form-group">
+      <label>Sous-titre (hero)</label>
+      <textarea id="apropos-hero-sub"></textarea>
+    </div>
+    <div class="form-group">
+      <label>Titre "Notre mission"</label>
+      <input type="text" id="apropos-mission-title">
+    </div>
+    
+    <h3 style="margin:20px 0 10px; border-top:1px solid #eee; padding-top:15px;">🎯 Mission</h3>
+    <div class="row-2">
+      <div class="form-group">
+        <label>Mission 1 — Titre</label>
+        <input type="text" id="apropos-mission1-title">
+      </div>
+      <div class="form-group">
+        <label>Mission 1 — Sous-titre</label>
+        <input type="text" id="apropos-mission1-sub">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Mission 1 — Puces (une par ligne)</label>
+      <textarea id="apropos-mission1-bullets" placeholder="Une phrase par ligne"></textarea>
+    </div>
+    <div class="row-2">
+      <div class="form-group">
+        <label>Mission 2 — Titre</label>
+        <input type="text" id="apropos-mission2-title">
+      </div>
+      <div class="form-group">
+        <label>Mission 2 — Sous-titre</label>
+        <input type="text" id="apropos-mission2-sub">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Mission 2 — Puces (une par ligne)</label>
+      <textarea id="apropos-mission2-bullets" placeholder="Une phrase par ligne"></textarea>
+    </div>
+
+    <h3 style="margin:20px 0 10px; border-top:1px solid #eee; padding-top:15px;">🧭 Approche</h3>
+    <div class="form-group">
+      <label>Titre de l'approche</label>
+      <input type="text" id="apropos-approach-title">
+    </div>
+    <div class="form-group">
+      <label>Description 1</label>
+      <textarea id="apropos-approach-desc"></textarea>
+    </div>
+    <div class="form-group">
+      <label>Description 2</label>
+      <textarea id="apropos-approach-desc2"></textarea>
+    </div>
+
+    <h3 style="margin:20px 0 10px; border-top:1px solid #eee; padding-top:15px;">📜 Historique (frise chronologique)</h3>
+    <div class="form-group">
+      <label>Titre "Notre histoire"</label>
+      <input type="text" id="apropos-history-title">
+    </div>
+    <div class="form-group">
+      <label>Sous-titre "Notre histoire"</label>
+      <textarea id="apropos-history-sub"></textarea>
+    </div>
+    <div id="history-list" class="item-list"></div>
+    <button class="btn btn-success" onclick="addHistoryItem()"><i class="fas fa-plus"></i> Ajouter une étape</button>
+
+    <h3 style="margin:20px 0 10px; border-top:1px solid #eee; padding-top:15px;">🔄 Cycle de traitement du besoin</h3>
+    <div class="form-group">
+      <label>Titre du cycle/processus</label>
+      <input type="text" id="apropos-cycle-title">
+    </div>
+    <div id="cycle-list" class="item-list"></div>
+    <p style="color:#6b7a8f; font-size:0.85rem; margin-top: 10px;">ℹ️ Le cycle comporte exactement 5 étapes fixes (modifiables, non supprimables).</p>
+
+    <br>
+    <button class="btn btn-primary" onclick="saveContent()"><i class="fas fa-save"></i> Enregistrer</button>
+  </div>
+
+  <!-- PANEL SERVICES -->
+  <div class="panel" id="panel-services">
+    <h2>🛠️ Services</h2>
+    <div class="form-group">
+      <label>Titre de la section</label>
+      <input type="text" id="services-title">
+    </div>
+    <div class="form-group">
+      <label>Sous-titre</label>
+      <input type="text" id="services-sub">
+    </div>
+    <h3 style="margin:20px 0 10px;">Liste des domaines d'expertise</h3>
+    <div id="services-list" class="item-list"></div>
+    <button class="btn btn-success" onclick="addService()"><i class="fas fa-plus"></i> Ajouter un service</button>
+    <br><br>
+    <button class="btn btn-primary" onclick="saveContent()"><i class="fas fa-save"></i> Enregistrer</button>
+  </div>
+  
+  <!-- PANEL BLOG -->
+  <div class="panel" id="panel-blog">
+    <h2>📝 Articles du blog</h2>
+    <div class="form-group">
+      <label>Titre de la section</label>
+      <input type="text" id="blog-title">
+    </div>
+    <div class="form-group">
+      <label>Sous-titre</label>
+      <input type="text" id="blog-sub">
+    </div>
+    <h3 style="margin:20px 0 10px;">Liste des articles</h3>
+    <div id="blog-list" class="item-list"></div>
+    <button class="btn btn-success" onclick="addArticle()"><i class="fas fa-plus"></i> Ajouter un article</button>
+    <br><br>
+    <button class="btn btn-primary" onclick="saveContent()"><i class="fas fa-save"></i> Enregistrer</button>
+  </div>
+  
+  <!-- PANEL CONTACT -->
+  <div class="panel" id="panel-contact">
+    <h2>📞 Informations de contact</h2>
+    <div class="form-group">
+      <label>Titre de la section</label>
+      <input type="text" id="contact-title">
+    </div>
+    <div class="form-group">
+      <label>Sous-titre</label>
+      <textarea id="contact-sub"></textarea>
+    </div>
+    <div class="row-2">
+      <div class="form-group">
+        <label>Adresse physique (affichée sur tout le site)</label>
+        <input type="text" id="contact-address">
+      </div>
+      <div class="form-group">
+        <label>Téléphones</label>
+        <input type="text" id="contact-phone">
+      </div>
+    </div>
+    <div class="row-2">
+      <div class="form-group">
+        <label>E-mail</label>
+        <input type="text" id="contact-email">
+      </div>
+      <div class="form-group">
+        <label>Horaires (semaine)</label>
+        <input type="text" id="contact-hours">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Horaires (samedi)</label>
+      <input type="text" id="contact-hours-sat">
+    </div>
+    <button class="btn btn-primary" onclick="saveContent()"><i class="fas fa-save"></i> Enregistrer</button>
+  </div>
+  
+  <!-- Pied de page -->
+  <div style="margin-top:30px; text-align:center; color:#6b7a8f; font-size:0.9rem; border-top:1px solid #ddd; padding-top:20px;">
+    <i class="fas fa-shield-alt" style="color:#fb7e04;"></i> Vos modifications s'appliquent après enregistrement • 
+    <a href="../pages/accueil f.html" target="_blank" style="color:#fb7e04; text-decoration:none;">Voir le site public</a>
+  </div>
+</div>
+
+<script>
+// ===== VARIABLES =====
+let data = null;
+let currentLang = 'fr';
+let currentTab = 'accueil';
+
+// ===== CHARGER LES DONNÉES =====
+async function loadData() {
+  try {
+    const response = await fetch('../data/content.json');
+    data = await response.json();
+    fillForms();
+    updateStats();
+    showMessage('Données chargées avec succès', 'success');
+  } catch(e) {
+    console.error('Erreur de chargement:', e);
+    // Créer des données par défaut
+    data = getDefaultData();
+    fillForms();
+    updateStats();
+    showMessage('Données par défaut chargées (fichier content.json non trouvé)', 'error');
+  }
+}
+
+function getDefaultData() {
+  return {
+    fr: { accueil: {}, apropos: {}, services: { items: [] }, blog: { articles: [] }, contact: {}, partners: { items: [] }, footer: {} },
+    en: { accueil: {}, apropos: {}, services: { items: [] }, blog: { articles: [] }, contact: {}, partners: { items: [] }, footer: {} },
+    ar: { accueil: {}, apropos: {}, services: { items: [] }, blog: { articles: [] }, contact: {}, partners: { items: [] }, footer: {} }
+  };
+}
+
+function getLangData() {
+  if (!data) return { accueil: {}, apropos: {}, services: { items: [] }, blog: { articles: [] }, contact: {}, partners: { items: [] }, footer: {} };
+  return data[currentLang] || data['fr'] || { accueil: {}, apropos: {}, services: { items: [] }, blog: { articles: [] }, contact: {}, partners: { items: [] }, footer: {} };
+}
+
+// ===== REMPLIR LES FORMULAIRES =====
+function fillForms() {
+  const langData = getLangData();
+  
+  // Accueil
+  document.getElementById('hero-title').value = langData.accueil?.['hero-title'] || '';
+  document.getElementById('hero-sub').value = langData.accueil?.['hero-sub'] || '';
+  document.getElementById('video-title').value = langData.accueil?.['video-title'] || '';
+  document.getElementById('video-url').value = langData.accueil?.['video-url'] || '';
+  
+  // Services
+  document.getElementById('services-title').value = langData.services?.title || '';
+  document.getElementById('services-sub').value = langData.services?.sub || '';
+  renderServices();
+  
+  // Blog
+  document.getElementById('blog-title').value = langData.blog?.title || '';
+  document.getElementById('blog-sub').value = langData.blog?.sub || '';
+  renderBlog();
+  
+  // Contact
+  document.getElementById('contact-title').value = langData.contact?.title || '';
+  document.getElementById('contact-sub').value = langData.contact?.sub || '';
+  document.getElementById('contact-address').value = langData.contact?.address || '';
+  document.getElementById('contact-phone').value = langData.contact?.phone || '';
+  document.getElementById('contact-email').value = langData.contact?.email || '';
+  document.getElementById('contact-hours').value = langData.contact?.hours || '';
+  document.getElementById('contact-hours-sat').value = langData.contact?.['hours-sat'] || '';
+  
+  // Partenaires
+  renderPartners();
+
+  // À propos
+  document.getElementById('apropos-hero-title').value = langData.apropos?.['hero-title'] || '';
+  document.getElementById('apropos-hero-sub').value = langData.apropos?.['hero-sub'] || '';
+  document.getElementById('apropos-mission-title').value = langData.apropos?.['mission-title'] || '';
+  document.getElementById('apropos-history-title').value = langData.apropos?.['history-title'] || '';
+  document.getElementById('apropos-history-sub').value = langData.apropos?.['history-sub'] || '';
+  document.getElementById('apropos-cycle-title').value = langData.apropos?.['cycle-title'] || '';
+
+  const m1 = langData.apropos?.mission1 || {};
+  const m2 = langData.apropos?.mission2 || {};
+  document.getElementById('apropos-mission1-title').value = m1.title || '';
+  document.getElementById('apropos-mission1-sub').value = m1.sub || '';
+  document.getElementById('apropos-mission1-bullets').value = (m1.bullets || []).join('\n');
+  document.getElementById('apropos-mission2-title').value = m2.title || '';
+  document.getElementById('apropos-mission2-sub').value = m2.sub || '';
+  document.getElementById('apropos-mission2-bullets').value = (m2.bullets || []).join('\n');
+
+  const app = langData.apropos?.approach || {};
+  document.getElementById('apropos-approach-title').value = app.title || '';
+  document.getElementById('apropos-approach-desc').value = app.desc || '';
+  document.getElementById('apropos-approach-desc2').value = app.desc2 || '';
+
+  renderHistory();
+  renderCycle();
+}
+
+// ===== HISTORIQUE (frise) =====
+function renderHistory() {
+  const items = getLangData().apropos?.history || [];
+  const container = document.getElementById('history-list');
+  if (!container) return;
+  container.innerHTML = items.map((item, index) => `
+    <div class="item-card">
+      <div class="item-info">
+        <strong>${item.year || ''} — ${item.title || 'Étape ' + (index+1)}</strong>
+        <span style="font-size:0.85rem; color:#6b7a8f;">${item.sub || ''}</span>
+      </div>
+      <div class="item-actions">
+        <button class="btn btn-secondary" onclick="editHistoryItem(${index})" style="font-size:0.75rem;">✏️</button>
+        <button class="btn btn-danger" onclick="removeHistoryItem(${index})" style="font-size:0.75rem;">🗑️</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function addHistoryItem() {
+  if (!data[currentLang].apropos) data[currentLang].apropos = {};
+  if (!data[currentLang].apropos.history) data[currentLang].apropos.history = [];
+  data[currentLang].apropos.history.push({ year: '2026', title: 'Nouvelle étape', sub: '', desc: '' });
+  renderHistory();
+  showMessage('Étape ajoutée', 'success');
+}
+
+function removeHistoryItem(index) {
+  if (confirm('Supprimer cette étape ?')) {
+    data[currentLang].apropos.history.splice(index, 1);
+    renderHistory();
+    showMessage('Étape supprimée', 'success');
+  }
+}
+
+function editHistoryItem(index) {
+  const item = data[currentLang].apropos.history[index];
+  const newYear = prompt('Année :', item.year);
+  if (newYear !== null) item.year = newYear;
+  const newTitle = prompt('Titre :', item.title);
+  if (newTitle !== null) item.title = newTitle;
+  const newSub = prompt('Sous-texte :', item.sub);
+  if (newSub !== null) item.sub = newSub;
+  const newDesc = prompt('Description :', item.desc);
+  if (newDesc !== null) item.desc = newDesc;
+  renderHistory();
+  showMessage('Étape modifiée', 'success');
+}
+
+// ===== CYCLE (5 étapes fixes) =====
+function renderCycle() {
+  let cycle = getLangData().apropos?.cycle || [];
+  while (cycle.length < 5) cycle.push({ title: '', desc: '' });
+  const container = document.getElementById('cycle-list');
+  if (!container) return;
+  container.innerHTML = cycle.map((step, index) => `
+    <div class="item-card">
+      <div class="item-info">
+        <strong>Étape ${index+1} : ${step.title || ''}</strong>
+        <span style="font-size:0.85rem; color:#6b7a8f;">${step.desc || ''}</span>
+      </div>
+      <div class="item-actions">
+        <button class="btn btn-secondary" onclick="editCycleStep(${index})" style="font-size:0.75rem;">✏️</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function editCycleStep(index) {
+  if (!data[currentLang].apropos) data[currentLang].apropos = {};
+  if (!data[currentLang].apropos.cycle) data[currentLang].apropos.cycle = [];
+  while (data[currentLang].apropos.cycle.length < 5) data[currentLang].apropos.cycle.push({ title: '', desc: '' });
+  const step = data[currentLang].apropos.cycle[index];
+  const newTitle = prompt('Titre de l\'étape :', step.title);
+  if (newTitle !== null) step.title = newTitle;
+  const newDesc = prompt('Description :', step.desc);
+  if (newDesc !== null) step.desc = newDesc;
+  renderCycle();
+  showMessage('Étape du cycle modifiée', 'success');
+}
+
+// ===== RENDRE LES SERVICES =====
+function renderServices() {
+  const items = getLangData().services?.items || [];
+  const container = document.getElementById('services-list');
+  container.innerHTML = items.map((item, index) => `
+    <div class="item-card">
+      <div class="item-info">
+        <strong>${item.title || 'Service ' + (index+1)}</strong>
+        <span style="font-size:0.85rem; color:#6b7a8f;">${item.desc || ''}</span>
+      </div>
+      <div class="item-actions">
+        <button class="btn btn-secondary" onclick="editService(${index})" style="font-size:0.75rem;">✏️</button>
+        <button class="btn btn-danger" onclick="removeService(${index})" style="font-size:0.75rem;">🗑️</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== RENDRE LES ARTICLES =====
+function renderBlog() {
+  const articles = getLangData().blog?.articles || [];
+  const container = document.getElementById('blog-list');
+  container.innerHTML = articles.map((article, index) => `
+    <div class="item-card">
+      <div class="item-info">
+        <strong>${article.title || 'Article ' + (index+1)}</strong>
+        <span style="font-size:0.85rem; color:#6b7a8f;">${article.category || 'Nouveauté'} - ${article.excerpt || ''}</span>
+      </div>
+      <div class="item-actions">
+        <button class="btn btn-secondary" onclick="editArticle(${index})" style="font-size:0.75rem;">✏️</button>
+        <button class="btn btn-danger" onclick="removeArticle(${index})" style="font-size:0.75rem;">🗑️</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== RENDRE LES PARTENAIRES =====
+function renderPartners() {
+  const items = getLangData().partners?.items || [];
+  const container = document.getElementById('partners-list');
+  container.innerHTML = items.map((item, index) => `
+    <div class="item-card">
+      <div class="item-info">
+        <strong>${item.name || 'Partenaire ' + (index+1)}</strong>
+        <span style="font-size:0.85rem; color:#6b7a8f;">${item.logo || ''}</span>
+      </div>
+      <div class="item-actions">
+        <button class="btn btn-secondary" onclick="editPartner(${index})" style="font-size:0.75rem;">✏️</button>
+        <button class="btn btn-danger" onclick="removePartner(${index})" style="font-size:0.75rem;">🗑️</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== STATISTIQUES =====
+function updateStats() {
+  const langData = getLangData();
+  document.getElementById('stat-services').textContent = langData.services?.items?.length || 0;
+  document.getElementById('stat-blog').textContent = langData.blog?.articles?.length || 0;
+  document.getElementById('stat-partners').textContent = langData.partners?.items?.length || 0;
+}
+
+// ===== AJOUTER / SUPPRIMER / MODIFIER =====
+function addService() {
+  if (!data[currentLang].services) data[currentLang].services = { items: [] };
+  data[currentLang].services.items.push({ id: 'service-' + Date.now(), icon: 'fa-cog', title: 'Nouveau service', desc: 'Description du service', link: '#' });
+  renderServices();
+  updateStats();
+  showMessage('Service ajouté', 'success');
+}
+
+function removeService(index) {
+  if (confirm('Supprimer ce service ?')) {
+    data[currentLang].services.items.splice(index, 1);
+    renderServices();
+    updateStats();
+    showMessage('Service supprimé', 'success');
+  }
+}
+
+function editService(index) {
+  const item = data[currentLang].services.items[index];
+  const newTitle = prompt('Titre du service :', item.title);
+  if (newTitle !== null) item.title = newTitle;
+  const newDesc = prompt('Description :', item.desc);
+  if (newDesc !== null) item.desc = newDesc;
+  const newIcon = prompt('Classe icône FontAwesome (ex: fa-server, fa-shield-alt, fa-headset, fa-chart-pie, fa-phone-alt) :', item.icon || 'fa-cog');
+  if (newIcon !== null) item.icon = newIcon;
+  const newLink = prompt('Lien de redirection (ex: service finale.html#infra) :', item.link || '#');
+  if (newLink !== null) item.link = newLink;
+  renderServices();
+  showMessage('Service modifié', 'success');
+}
+
+function addArticle() {
+  if (!data[currentLang].blog) data[currentLang].blog = { articles: [] };
+  data[currentLang].blog.articles.push({
+    id: Date.now(),
+    title: 'Nouvel article',
+    category: 'nouveaute',
+    image: 'https://picsum.photos/id/1/800/500',
+    excerpt: 'Extrait de l\'article...',
+    content: 'Contenu complet de l\'article...'
+  });
+  renderBlog();
+  updateStats();
+  showMessage('Article ajouté', 'success');
+}
+
+function removeArticle(index) {
+  if (confirm('Supprimer cet article ?')) {
+    data[currentLang].blog.articles.splice(index, 1);
+    renderBlog();
+    updateStats();
+    showMessage('Article supprimé', 'success');
+  }
+}
+
+function editArticle(index) {
+  const item = data[currentLang].blog.articles[index];
+  const newTitle = prompt('Titre de l\'article :', item.title);
+  if (newTitle !== null) item.title = newTitle;
+  const newExcerpt = prompt('Extrait :', item.excerpt);
+  if (newExcerpt !== null) item.excerpt = newExcerpt;
+  const newCategory = prompt('Catégorie (nouveaute/conseil) :', item.category);
+  if (newCategory !== null) item.category = newCategory;
+  const newImage = prompt('URL de l\'image :', item.image);
+  if (newImage !== null) item.image = newImage;
+  const newContent = prompt('Contenu complet (utilisez \\n pour les sauts de ligne) :', item.content);
+  if (newContent !== null) item.content = newContent;
+  renderBlog();
+  showMessage('Article modifié', 'success');
+}
+
+function addPartner() {
+  if (!data[currentLang].partners) data[currentLang].partners = { items: [] };
+  data[currentLang].partners.items.push({ name: 'Nouveau partenaire', logo: 'photo/placeholder.png' });
+  renderPartners();
+  updateStats();
+  showMessage('Partenaire ajouté', 'success');
+}
+
+function removePartner(index) {
+  if (confirm('Supprimer ce partenaire ?')) {
+    data[currentLang].partners.items.splice(index, 1);
+    renderPartners();
+    updateStats();
+    showMessage('Partenaire supprimé', 'success');
+  }
+}
+
+function editPartner(index) {
+  const item = data[currentLang].partners.items[index];
+  const newName = prompt('Nom du partenaire :', item.name);
+  if (newName !== null) item.name = newName;
+  const newLogo = prompt('URL ou chemin du logo (ex: photo/logo1.png) :', item.logo);
+  if (newLogo !== null) item.logo = newLogo;
+  renderPartners();
+  showMessage('Partenaire modifié', 'success');
+}
+
+// ===== SAUVEGARDER =====
+async function saveContent() {
+  const langData = data[currentLang];
+  
+  // Accueil
+  langData.accueil = {
+    'hero-title': document.getElementById('hero-title').value,
+    'hero-sub': document.getElementById('hero-sub').value,
+    'video-title': document.getElementById('video-title').value,
+    'video-url': document.getElementById('video-url').value
+  };
+  
+  // Services
+  if (!langData.services) langData.services = { items: [] };
+  langData.services.title = document.getElementById('services-title').value;
+  langData.services.sub = document.getElementById('services-sub').value;
+  
+  // Blog
+  if (!langData.blog) langData.blog = { articles: [] };
+  langData.blog.title = document.getElementById('blog-title').value;
+  langData.blog.sub = document.getElementById('blog-sub').value;
+  
+  // Contact
+  langData.contact = {
+    title: document.getElementById('contact-title').value,
+    sub: document.getElementById('contact-sub').value,
+    address: document.getElementById('contact-address').value,
+    phone: document.getElementById('contact-phone').value,
+    email: document.getElementById('contact-email').value,
+    hours: document.getElementById('contact-hours').value,
+    'hours-sat': document.getElementById('contact-hours-sat').value
+  };
+
+  // À propos
+  langData.apropos = {
+    'hero-title': document.getElementById('apropos-hero-title').value,
+    'hero-sub': document.getElementById('apropos-hero-sub').value,
+    'mission-title': document.getElementById('apropos-mission-title').value,
+    'history-title': document.getElementById('apropos-history-title').value,
+    'history-sub': document.getElementById('apropos-history-sub').value,
+    'cycle-title': document.getElementById('apropos-cycle-title').value,
+    mission1: {
+      title: document.getElementById('apropos-mission1-title').value,
+      sub: document.getElementById('apropos-mission1-sub').value,
+      bullets: document.getElementById('apropos-mission1-bullets').value.split('\n').map(s => s.trim()).filter(Boolean)
+    },
+    mission2: {
+      title: document.getElementById('apropos-mission2-title').value,
+      sub: document.getElementById('apropos-mission2-sub').value,
+      bullets: document.getElementById('apropos-mission2-bullets').value.split('\n').map(s => s.trim()).filter(Boolean)
+    },
+    approach: {
+      title: document.getElementById('apropos-approach-title').value,
+      desc: document.getElementById('apropos-approach-desc').value,
+      desc2: document.getElementById('apropos-approach-desc2').value
+    },
+    history: (langData.apropos && langData.apropos.history) || [],
+    cycle: (langData.apropos && langData.apropos.cycle) || []
+  };
+  
+  try {
+    // Envoyer au serveur
+    const response = await fetch('save-content.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+    console.log('Réponse du serveur :', result);
+
+    if (response.ok && result.success) {
+      showMessage('✅ ' + result.message, 'success');
+    } else {
+      showMessage('⚠️ ' + (result.message || 'Erreur lors de la sauvegarde'), 'error');
+    }
+  } catch(e) {
+    console.error('Erreur réseau ou parsing :', e);
+    // Fallback : télécharger le fichier
+    downloadJSON(data);
+    showMessage('⚠️ Connexion au serveur impossible — fichier téléchargé localement, à remplacer dans data/content.json', 'error');
+  }
+}
+
+function downloadJSON(data) {
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'content.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ===== INTERFACE =====
+function switchAdminLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-tabs button').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.lang-tabs button[data-lang="${lang}"]`).classList.add('active');
+  fillForms();
+  updateStats();
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.content-tabs button').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.content-tabs button[data-tab="${tab}"]`).classList.add('active');
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+}
+
+function showMessage(text, type) {
+  const msg = document.getElementById('message');
+  msg.textContent = text;
+  msg.className = 'message ' + type;
+  setTimeout(() => { msg.className = 'message'; }, 5000);
+}
+
+// ===== INIT =====
+loadData();
+</script>
+</body>
+</html>
